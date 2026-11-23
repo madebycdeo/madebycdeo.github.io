@@ -7,7 +7,7 @@ from html import escape as html_escape
 from urllib.parse import quote as url_quote
 from xml.sax.saxutils import escape as xml_escape
 
-SITE_URL = "https://legodud3.github.io"
+SITE_URL = "https://madebycdeo.github.io"
 SITE_TITLE = "Chinmay Deo"
 SITE_AUTHOR = "Chinmay Deo"
 # Static share card (1200x630) used for og:image / twitter:image on every page.
