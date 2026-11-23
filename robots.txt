@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://legodud3.github.io/sitemap.xml
+Sitemap: https://madebycdeo.github.io/sitemap.xml
