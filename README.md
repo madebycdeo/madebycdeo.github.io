@@ -1,4 +1,4 @@
-# legodud3.github.io
+# madebycdeo.github.io
 
 A custom-built static blogging engine designed for simplicity and longevity. It runs entirely on GitHub Pages without a backend database or complex build framework.
 
@@ -77,7 +77,7 @@ No output means the committed artifacts match a fresh build exactly.
 
 ## Getting Started
 
-To view the website, visit https://legodud3.github.io or simply open the `index.html` file in your web browser.
+To view the website, visit https://madebycdeo.github.io or simply open the `index.html` file in your web browser.
 
 ## Writing New Posts
 
