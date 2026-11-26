@@ -22,8 +22,6 @@ Jekyll::Hooks.register :site, :post_read do |site|
       raise Jekyll::Errors::FatalException, "Post requires an explicit title and YYYY-MM-DD date: #{filename}"
     end
 
-    # The public URL follows the filename even when the publication date differs.
-    post.data["permalink"] = "/p/#{File.basename(filename, ".md")}.html"
     words = post.content.split.size
     excerpt = post.content.gsub(/!\[.*?\]\(.*?\)/, "")
                   .gsub(/\[([^\]]+)\]\(.*?\)/, '\1')

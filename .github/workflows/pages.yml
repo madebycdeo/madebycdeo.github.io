@@ -22,7 +22,6 @@ jobs:
           JEKYLL_ENV: production
       - run: python3 script/check_site.py _site
       - uses: actions/upload-pages-artifact@v4
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: _site
 

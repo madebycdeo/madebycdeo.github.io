@@ -16,7 +16,7 @@ This repository is a static GitHub Pages blog. Jekyll builds the site from Markd
 - `theme-toggle.js`, `monthly-heatmap.js`: Client-side behavior (`monthly-heatmap.js` also defines the shared `window.PostsIndex` posts.json loader, which caches to `sessionStorage` and exposes a synchronous `cached()` so pages can paint instantly before the network result lands). Heatmap cells for months that have posts are links to `/index.html?month=YYYY-MM`; empty months stay inert `<div>`s so the grid isn't a wall of dead links.
 - `_posts/YYYY/`: Source Markdown posts.
 - `posts.json`, `feed.xml`, `sitemap.xml`: Liquid templates for the archive index, Atom feed, and sitemap.
-- `_plugins/post_metadata.rb`: Validates posts and supplies shared metadata, filename-based URLs, and related posts to Liquid.
+- `_plugins/post_metadata.rb`: Validates posts and supplies shared metadata and related posts to Liquid.
 - `.github/workflows/pages.yml`: Builds and checks Jekyll output on PRs and publishes `main` through GitHub Pages.
 
 ## Post Format Requirements

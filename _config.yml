@@ -2,6 +2,8 @@ title: Chinmay Deo
 description: Personal blog of Chinmay Deo — short posts on learning, tech, and life.
 url: https://madebycdeo.github.io
 timezone: UTC
+# :name includes the filename date, even when front matter differs.
+permalink: /p/:name.html
 strict_front_matter: true
 markdown: kramdown
 kramdown:
