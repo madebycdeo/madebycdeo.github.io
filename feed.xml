@@ -1,169 +1,23 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Chinmay Deo</title>
-  <subtitle>Personal blog of Chinmay Deo — short posts on learning, tech, and life.</subtitle>
-  <link href="https://madebycdeo.github.io/" rel="alternate" />
-  <link href="https://madebycdeo.github.io/feed.xml" rel="self" />
-  <id>https://madebycdeo.github.io/</id>
-  <updated>2026-11-19T00:00:00Z</updated>
+  <title>{{ site.title | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <link href="{{ '/' | absolute_url | xml_escape }}" rel="alternate" />
+  <link href="{{ '/feed.xml' | absolute_url | xml_escape }}" rel="self" />
+  <id>{{ '/' | absolute_url | xml_escape }}</id>
+  <updated>{{ site.data.post_index.first.date | date: "%Y-%m-%dT00:00:00Z" }}</updated>
+  {% for post in site.data.post_index limit: 20 %}
+  {% assign url = post.url | absolute_url | xml_escape %}
   <entry>
-    <title>Is it bad if agents see your content?</title>
-    <link href="https://madebycdeo.github.io/p/2026-11-19-is-it-bad-if-agents-see-your-content.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-11-19-is-it-bad-if-agents-see-your-content.html</id>
-    <published>2026-11-19T00:00:00Z</published>
-    <updated>2026-11-19T00:00:00Z</updated>
-    <summary>Context As a reminder to future me, the primary audience of this blog is me. And why I write was written down by past me over at what writing improves. A few months ago, I (technically, chatGPT) wired up Google Analytics on this blog. Every morning, I get a message of the prior day: (views, visitors</summary>
+    <title>{{ post.title | xml_escape }}</title>
+    <link href="{{ url }}" rel="alternate" />
+    <id>{{ url }}</id>
+    <published>{{ post.date | date: "%Y-%m-%dT00:00:00Z" }}</published>
+    <updated>{{ post.date | date: "%Y-%m-%dT00:00:00Z" }}</updated>
+    <summary>{{ post.excerpt | xml_escape }}</summary>
   </entry>
-  <entry>
-    <title>$1 and 3 hours later...I can run my ecovacs robo vaccum via Instinct</title>
-    <link href="https://madebycdeo.github.io/p/2026-11-16-ecovacs-instinct.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-11-16-ecovacs-instinct.html</id>
-    <published>2026-11-16T00:00:00Z</published>
-    <updated>2026-11-16T00:00:00Z</updated>
-    <summary>What did you build? The ability to control my robo vaccum (the Ecovacs N30 pro omni) directly from Instinct (the chat based assistant). How did I build it? Took about 3 hours end to end. Of which half was coding and the other half was test runs. Needless to say the kitchen was spotless. Some googlin</summary>
-  </entry>
-  <entry>
-    <title>$ANT and $OPENAI will be discovery tax collectors</title>
-    <link href="https://madebycdeo.github.io/p/2026-11-13-ant-and-openai-will-be-discovery-tax-collectors.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-11-13-ant-and-openai-will-be-discovery-tax-collectors.html</id>
-    <published>2026-11-13T00:00:00Z</published>
-    <updated>2026-11-13T00:00:00Z</updated>
-    <summary>Growing up in the 2000s and 2010s, Google and Facebook (Meta) were novel technology companies. They won their markets of choice - search and social - by having the winning products, outexecuting their competitors, and acquiring those they could not outexecute. They have slapped on one of the greates</summary>
-  </entry>
-  <entry>
-    <title>Freshie mindset</title>
-    <link href="https://madebycdeo.github.io/p/2026-11-06-freshie-mindset.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-11-06-freshie-mindset.html</id>
-    <published>2026-11-06T00:00:00Z</published>
-    <updated>2026-11-06T00:00:00Z</updated>
-    <summary>I am at a weird spot in my professional life. Figuring out what to do next is hard. Finding the motivation to figure out what to do next is even harder. I am convinced I am using my time in a fulfilling way. Reading books, spending time with Samay, and generally being disconnected. I am not deeply u</summary>
-  </entry>
-  <entry>
-    <title>Cutting my coding agent from 119k to 8k tokens</title>
-    <link href="https://madebycdeo.github.io/p/2026-10-24-cutting-my-coding-agent-from-119k-to-8k-tokens.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-10-24-cutting-my-coding-agent-from-119k-to-8k-tokens.html</id>
-    <published>2026-10-24T00:00:00Z</published>
-    <updated>2026-10-24T00:00:00Z</updated>
-    <summary>A straightforward multi-file data query (orders.csv + models.json) was burning through a surprising amount of context on my setup, so I ran the same task five times, changing the setup between runs, and tracked the cumulative tokens sent to the API on each run. The numbers swung wildly: 119k → 56k →</summary>
-  </entry>
-  <entry>
-    <title>Introducing charts to the blog</title>
-    <link href="https://madebycdeo.github.io/p/2026-10-15-introducing-charts.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-10-15-introducing-charts.html</id>
-    <published>2026-10-15T00:00:00Z</published>
-    <updated>2026-10-15T00:00:00Z</updated>
-    <summary>You can now embed nice-looking charts directly in posts using a fenced code block: Bar charts work too: And a simple pie chart: To add one to your own post, write a fenced block with language containing a JSON Chart.js config: markdown The build script converts these into elements that Chart.js rend</summary>
-  </entry>
-  <entry>
-    <title>Samay's dreams</title>
-    <link href="https://madebycdeo.github.io/p/2026-10-14-samays-dreams.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-10-14-samays-dreams.html</id>
-    <published>2026-10-14T00:00:00Z</published>
-    <updated>2026-10-14T00:00:00Z</updated>
-    <summary>1. To enter the dishwasher 2. To press all the buttons on the TV remote 3. To open the bottom drawers in the kitchen 4. To eat leaves 5. To eat ants 6. To smack the robot vaccum hard enough that it starts 7. To operate the espresso machine 8. To press the buttons on the washing machine 9. To swallow</summary>
-  </entry>
-  <entry>
-    <title>Russian drones, iPhone thinking</title>
-    <link href="https://madebycdeo.github.io/p/2026-10-07-russian-drones-iphone-thinking.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-10-07-russian-drones-iphone-thinking.html</id>
-    <published>2026-10-07T00:00:00Z</published>
-    <updated>2026-10-07T00:00:00Z</updated>
-    <summary>Last week, the magic that is the YouTube recommendation algorithm served up this video to me. The video is about the evolution of Russian drones in the Russia-Ukraine war. Having no shortage of time on my hands, I saw the whole thing and then some. Best innovation example: The Russians stuck modems</summary>
-  </entry>
-  <entry>
-    <title>In the future, Indians won't be able to afford to fall sick</title>
-    <link href="https://madebycdeo.github.io/p/2026-10-06-in-the-future-indians-won-t-be-able-to-afford-to-fall-sick.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-10-06-in-the-future-indians-won-t-be-able-to-afford-to-fall-sick.html</id>
-    <published>2026-10-06T00:00:00Z</published>
-    <updated>2026-10-06T00:00:00Z</updated>
-    <summary>Sometimes when you are out of ideas on what to read, you just scroll through the years of gunk you have accumulated in your Kindle library, and find a gem. Such was my experience with finding the book "The Price We Pay" by Dr. Marty Makary. I am only a quarter of the way through it, so I expect to m</summary>
-  </entry>
-  <entry>
-    <title>Intelligence may not follow division of labour</title>
-    <link href="https://madebycdeo.github.io/p/2026-09-28-intelligence-may-not-follow-division-of-labour.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-09-28-intelligence-may-not-follow-division-of-labour.html</id>
-    <published>2026-09-28T00:00:00Z</published>
-    <updated>2026-09-28T00:00:00Z</updated>
-    <summary>I spent 90 minutes skimming through the deepseek-coder paper. It was released in early 2024. Deepseek (&amp; others) had started giving signals that coding is a great "agentic" use case of foundation models. It's a fascinating paper, even for a non-technical person like me, because of how intuitive, sim</summary>
-  </entry>
-  <entry>
-    <title>BLR8</title>
-    <link href="https://madebycdeo.github.io/p/2026-09-16-blr8.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-09-16-blr8.html</id>
-    <published>2026-09-16T00:00:00Z</published>
-    <updated>2026-09-16T00:00:00Z</updated>
-    <summary>My current hypothesis for generating new ideas is to put myself in new situations. Today, I used Amazon Tours to visit Amazon's Bangalore Fulfillment Center (FC) BLR8. Took me back to ITC days and the start of my career to be in a warehouse. Quite fun! It's a huge space (~0.4M sq ft) for a normal pe</summary>
-  </entry>
-  <entry>
-    <title>Picking myself</title>
-    <link href="https://madebycdeo.github.io/p/2026-09-15-picking-myself.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-09-15-picking-myself.html</id>
-    <published>2026-09-15T00:00:00Z</published>
-    <updated>2026-09-15T00:00:00Z</updated>
-    <summary>I have spent the last few weeks trying to capture my state of mind in this blog post. Until today, the next 'thing to do' has always been assigned to me. While I rejected the obviously bad things to do, my approach was to default try stuff out and reject. I rarely questioned if the next 'thing to do</summary>
-  </entry>
-  <entry>
-    <title>Instinct</title>
-    <link href="https://madebycdeo.github.io/p/2026-09-14-instinct.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-09-14-instinct.html</id>
-    <published>2026-09-14T00:00:00Z</published>
-    <updated>2026-09-14T00:00:00Z</updated>
-    <summary>I got an invite to the viral AI assistant Instinct over the weekend. I have been playing with it for about 48 hours. I have also told everyone I know about it and liberally sent out invites. It's hard to emphasize how rare this is for consumer products. The last time I did this level of recommending</summary>
-  </entry>
-  <entry>
-    <title>Talk less and listen more</title>
-    <link href="https://madebycdeo.github.io/p/2026-08-15-talk-less-and-listen-more.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-08-15-talk-less-and-listen-more.html</id>
-    <published>2026-08-15T00:00:00Z</published>
-    <updated>2026-08-15T00:00:00Z</updated>
-    <summary>Trying to apply "The Mom Test" in every conversation I have. Realizing that it is hard, so hard. What is so hard? To NOT assign labels to the users' conjectures, opinions, or actions in the conversation. Labels are "context-window compaction." To NOT talk about your ideas. My brain tends to subconsc</summary>
-  </entry>
-  <entry>
-    <title>xteink</title>
-    <link href="https://madebycdeo.github.io/p/2026-07-27-xteink.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-07-27-xteink.html</id>
-    <published>2026-07-27T00:00:00Z</published>
-    <updated>2026-07-27T00:00:00Z</updated>
-    <summary>I am tempted to pick up an xteink device. xteink looked at a mature market (e-readers) and had a unique set of insights about that market: Miniatures: Miniature size, not miniature features. This is particularly pronounced in watches, which for a long time have been ridiculously large compared to mo</summary>
-  </entry>
-  <entry>
-    <title>Kindle</title>
-    <link href="https://madebycdeo.github.io/p/2026-07-10-kindle.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-07-10-kindle.html</id>
-    <published>2026-07-10T00:00:00Z</published>
-    <updated>2026-07-10T00:00:00Z</updated>
-    <summary>I enjoy reading on the Kindle. It's a great experience because it does only one thing and nothing else. There is a real commitment from the user when they pick up a Kindle: I am going to read. For the next 10 minutes/30 minutes/3 hours, I am a reader. People enjoy that tag, even if it's temporary, b</summary>
-  </entry>
-  <entry>
-    <title>Thai food &amp; beverages</title>
-    <link href="https://madebycdeo.github.io/p/2026-07-03-thai-food-beverages.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-07-03-thai-food-beverages.html</id>
-    <published>2026-07-03T00:00:00Z</published>
-    <updated>2026-07-03T00:00:00Z</updated>
-    <summary>First, an admission: I have not written a lot over the last 1 month. I can't make many excuses, but for what it's worth, we took Samay on his first international trip to Thailand in mid-June (excellent!). I have had an aversion to Thai food because I had never had Thai food in Thailand. Also, I am a</summary>
-  </entry>
-  <entry>
-    <title>Thoughts on the book "Project Hail Mary"</title>
-    <link href="https://madebycdeo.github.io/p/2026-05-29-thoughts-on-the-book-project-hail-mary.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-05-29-thoughts-on-the-book-project-hail-mary.html</id>
-    <published>2026-05-29T00:00:00Z</published>
-    <updated>2026-05-29T00:00:00Z</updated>
-    <summary>Book spoilers ahead I have been sick nearly all of the last week, so all personal projects are on the back burner. Since I was confined to the house and we will not be entering a movie theatre for at least some time, I picked up a book. Actually, two. I finished "Strange Houses" by Uketsu and then d</summary>
-  </entry>
-  <entry>
-    <title>Don't consume your day with current events</title>
-    <link href="https://madebycdeo.github.io/p/2026-05-27-don-t-consume-your-day-with-current-events.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-05-27-don-t-consume-your-day-with-current-events.html</id>
-    <published>2026-05-27T00:00:00Z</published>
-    <updated>2026-05-27T00:00:00Z</updated>
-    <summary>Let's take an event: "THE LATEST CRISIS." You read, watch, or listen to the take, the counter-take, the social media take, the influencer take, the Reddit community take, your friends' take, and your parents' take. Before you know it, without your knowledge, recognition, or considered consent, you h</summary>
-  </entry>
-  <entry>
-    <title>Prepare for my analysis of the most awaited IPOs of our generation - SpaceX, OpenAI, Anthropic!</title>
-    <link href="https://madebycdeo.github.io/p/2026-05-22-prepare-for-my-analysis-of-the-most-awaited-ipos-of-our-generation-spacex-openai-anthropic.html" rel="alternate" />
-    <id>https://madebycdeo.github.io/p/2026-05-22-prepare-for-my-analysis-of-the-most-awaited-ipos-of-our-generation-spacex-openai-anthropic.html</id>
-    <published>2026-05-22T00:00:00Z</published>
-    <updated>2026-05-22T00:00:00Z</updated>
-    <summary>Word on the street is that these are dropping soon. I plan to read the S-1s and form my own conclusions with help from AI. I will share them here.</summary>
-  </entry>
+  {% endfor %}
 </feed>

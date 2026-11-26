@@ -1,0 +1,24 @@
+title: Chinmay Deo
+description: Personal blog of Chinmay Deo — short posts on learning, tech, and life.
+url: https://madebycdeo.github.io
+timezone: UTC
+strict_front_matter: true
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: null
+  auto_ids: false
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      render_with_liquid: false
+exclude:
+  - AGENTS.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - script

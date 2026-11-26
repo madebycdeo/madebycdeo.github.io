@@ -4,3 +4,10 @@
 # Python
 __pycache__/
 *.pyc
+
+# Jekyll
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata
+/.bundle/
+/vendor/

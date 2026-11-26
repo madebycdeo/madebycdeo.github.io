@@ -1,7 +1,4 @@
-# Normalize line endings so generated artifacts (posts.json, feed.xml, p/) are
-# byte-identical whether built on a Windows workstation or the Linux CI runner.
-# Without this, core.autocrlf differences can make a local build look "dirty"
-# compared to what the Action commits.
+# Normalize text line endings across development and build environments.
 * text=auto eol=lf
 
 *.png binary

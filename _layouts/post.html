@@ -1,0 +1,101 @@
+{%- assign absolute_url = page.url | absolute_url -%}
+{%- assign image = "/og-image.png" | absolute_url -%}
+{%- assign published = page.date | date: "%Y-%m-%dT%H:%M:%SZ" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title | escape }} - Chinmay Deo</title>
+    <meta name="description" content="{{ page.summary.excerpt | slice: 0, 200 | escape }}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.summary.excerpt | slice: 0, 200 | escape }}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ absolute_url | escape }}">
+    <meta property="article:published_time" content="{{ published }}">
+    <meta property="og:image" content="{{ image | escape }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Chinmay Deo — personal blog">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title | escape }}">
+    <meta name="twitter:description" content="{{ page.summary.excerpt | slice: 0, 200 | escape }}">
+    <meta name="twitter:image" content="{{ image | escape }}">
+    <link rel="canonical" href="{{ absolute_url | escape }}">
+    <script type="application/ld+json">{
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": {{ page.title | slice: 0, 110 | jsonify | replace: '<', '\u003c' }},
+      "datePublished": {{ published | jsonify }},
+      "url": {{ absolute_url | jsonify }},
+      "mainEntityOfPage": {{ absolute_url | jsonify }},
+      "image": {{ image | jsonify }},
+      "author": {"@type": "Person", "name": "Chinmay Deo", "url": {{ "/about.html" | absolute_url | jsonify }}},
+      "publisher": {"@type": "Person", "name": "Chinmay Deo"}
+    }</script>
+    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}var l=t!=='dark';document.documentElement.classList.add(l?'light-mode':'dark-mode')})();</script>
+    <link rel="icon" type="image/png" href="/legohat_logo.png">
+    <link rel="alternate" type="application/atom+xml" title="Chinmay Deo — Writing" href="/feed.xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="post">
+    <div class="app-shell">
+        <aside class="left-rail" data-layout-rail></aside>
+
+        <main class="main-panel">
+            <header class="page-header page-header-slim">
+                <a href="/index.html" class="back-link" style="margin: 0;">← Back to Posts</a>
+            </header>
+
+            <article class="markdown-body">
+                <h1 class="post-reader-title">{{ page.title | escape }}</h1>
+                <div class="post-meta"><time datetime="{{ page.summary.date }}">{{ page.date | date: "%B %-d, %Y" }}</time><span class="post-meta-sep" aria-hidden="true">&middot;</span><span>{{ page.summary.minutes }} min read</span></div>
+                {% if content contains 'class="language-chart"' %}
+                <p><em>Interactive charts have been retired. The original chart data is shown below.</em></p>
+                {% endif %}
+{{ content }}
+            </article>
+
+            <div class="share-row" aria-label="Share this post">
+                <span class="share-label">Share</span>
+                <a class="share-link" href="https://news.ycombinator.com/submitlink?u={{ absolute_url | url_encode }}&amp;t={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer">Hacker News</a>
+                <a class="share-link" href="https://twitter.com/intent/tweet?url={{ absolute_url | url_encode }}&amp;text={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer">X</a>
+                <a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ absolute_url | url_encode }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <button type="button" class="share-link share-copy" data-copy-url="{{ absolute_url | escape }}">Copy link</button>
+            </div>
+
+            <nav class="post-nav" aria-label="Post navigation">
+                {% if page.newer_post %}
+                <a class="visible post-nav-item-newer" href="{{ page.newer_post.url }}"><span class="post-nav-dir">← Newer</span><span class="post-nav-title">{{ page.newer_post.title | escape }}</span></a>
+                {% else %}<span></span>{% endif %}
+                {% if page.older_post %}
+                <a class="visible post-nav-item-older" href="{{ page.older_post.url }}"><span class="post-nav-dir">Older →</span><span class="post-nav-title">{{ page.older_post.title | escape }}</span></a>
+                {% else %}<span></span>{% endif %}
+            </nav>
+{% if page.related_posts.size > 0 %}
+            <section class="related-posts-section" aria-label="Related posts">
+                <h2 class="related-posts-heading">Related Posts</h2>
+                <div class="related-posts-grid">
+                    {% for post in page.related_posts %}
+                    <a class="related-post-card" href="{{ post.url }}">
+                        <div class="related-post-title">{{ post.title | escape }}</div>
+                        <div><span class="post-date">{{ post.date | date: "%B %-d, %Y" }}</span></div>
+                        {% if post.excerpt != "" %}<div class="related-post-excerpt">{{ post.excerpt | slice: 0, 100 | rstrip | escape }}…</div>{% endif %}
+                    </a>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+            <footer class="site-footer" data-layout-footer></footer>
+        </main>
+    </div>
+
+    <script src="/layout.js"></script>
+    <script src="/monthly-heatmap.js"></script>
+    <script src="/theme-toggle.js"></script>
+{% include share-copy.html %}
+</body>
+</html>

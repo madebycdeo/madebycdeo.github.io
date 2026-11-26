@@ -1,0 +1,43 @@
+"""Check the published archive and its links after a Jekyll build."""
+
+import json
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ATOM = "{http://www.w3.org/2005/Atom}"
+SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+site = Path(sys.argv[1])
+posts = json.loads((site / "posts.json").read_text(encoding="utf-8"))
+sources = sorted(Path("_posts").glob("*/*.md"))
+urls = {f"/p/{post.stem}.html" for post in sources}
+built_urls = {f"/p/{post.name}" for post in (site / "p").glob("*.html")}
+
+assert len(posts) == len(sources) == len(urls)
+assert {post["url"] for post in posts} == urls == built_urls
+assert {post["filename"] for post in posts} == {
+    source.relative_to("_posts").as_posix() for source in sources
+}
+assert posts == sorted(posts, key=lambda post: (-int(post["date"].replace("-", "")), post["filename"]))
+
+feed = ET.parse(site / "feed.xml")
+assert [urlsplit(entry.findtext(f"{ATOM}id")).path for entry in feed.findall(f"{ATOM}entry")] == [
+    post["url"] for post in posts[:20]
+]
+sitemap = ET.parse(site / "sitemap.xml")
+assert {urlsplit(node.text).path for node in sitemap.iter(f"{SITEMAP}loc")} == urls | {
+    "/", "/about.html", "/side-projects.html"
+}
+for post in posts:
+    html = (site / post["url"].lstrip("/")).read_text(encoding="utf-8")
+    assert f'<link rel="canonical" href="https://madebycdeo.github.io{post["url"]}">' in html
+    assert f'<time datetime="{post["date"]}">' in html
+    assert 'class="post-reader-title"' in html
+    assert 'src="/charts.js"' not in html and "cdn.jsdelivr.net/npm/chart.js" not in html
+    assert post["minutes"] >= 1
+
+for filename in ("index.html", "view.html", "404.html", "layout.js", "style.css", "monthly-heatmap.js"):
+    assert (site / filename).is_file(), filename
+
+print(f"Verified {len(posts)} post pages, archive metadata, feed, and sitemap.")
