@@ -27,7 +27,7 @@ assert [urlsplit(entry.findtext(f"{ATOM}id")).path for entry in feed.findall(f"{
 ]
 sitemap = ET.parse(site / "sitemap.xml")
 assert {urlsplit(node.text).path for node in sitemap.iter(f"{SITEMAP}loc")} == urls | {
-    "/", "/about.html", "/side-projects.html"
+    "/", "/about.html"
 }
 for post in posts:
     html = (site / post["url"].lstrip("/")).read_text(encoding="utf-8")

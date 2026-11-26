@@ -5,7 +5,7 @@
 //   <aside class="left-rail" data-layout-rail></aside>
 //   <footer class="site-footer" data-layout-footer></footer>
 //
-// The active nav item comes from <body data-page="home|about|projects">.
+// The active nav item comes from <body data-page="home|about">.
 // Paths are root-absolute so generated pages under /p/ resolve correctly.
 // Load this BEFORE monthly-heatmap.js and theme-toggle.js so the heatmap mount
 // point and #themeToggle exist when those scripts initialize.
@@ -13,7 +13,6 @@ window.Layout = (function () {
     const NAV_ITEMS = [
         { key: 'home', href: '/index.html', icon: '🏠', label: 'Home' },
         { key: 'about', href: '/about.html', icon: '👤', label: 'About me' },
-        { key: 'projects', href: '/side-projects.html', icon: '🚀', label: 'Side projects' },
     ];
 
     function el(tag, className, text) {

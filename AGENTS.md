@@ -7,7 +7,6 @@ This repository is a static GitHub Pages blog. Jekyll builds the site from Markd
 - `index.html`: Homepage with post listing, search, month filtering and pagination. State lives in the URL as `q` (search), `page` and `month=YYYY-MM`. Keep the `q` name stable — older shared links depend on it.
 - `view.html`: Legacy redirect shim — forwards old `view.html?post=YYYY/slug.md` links to `/p/<slug>.html`.
 - `_site/p/`: Generated static post pages. Change their source Markdown or `_layouts/post.html`.
-- `side-projects.html`: Side projects page.
 - `about.html`: About page.
 - `404.html`: Not-found page. **Must use root-absolute asset paths.** GitHub Pages serves it for any missing URL, so a relative `style.css` resolves against the *requested* path (e.g. `/p/style.css` for `/p/typo.html`) and the page renders unstyled.
 - `robots.txt`: Static-site plumbing.
@@ -56,7 +55,7 @@ Notes:
 - If editing post metadata logic, verify the build still handles nested `_posts/YYYY/` paths.
 - The post template is `_layouts/post.html`; the rail/footer markup lives only in `layout.js`. Don't reintroduce that markup into individual pages.
 - Keep new pages' root-absolute links consistent (they must resolve from `/p/` too).
-- The head theme snippet and `theme-toggle.js` must each leave **exactly one** of `.light-mode` / `.dark-mode` on `<html>`. That invariant is what lets the light palette be declared exactly once in CSS. Five hand-maintained pages carry the head snippet — `index`, `about`, `side-projects`, `404`, and `view` — plus the snippet in `_layouts/post.html` for generated post pages. Keep their behavior consistent.
+- The head theme snippet and `theme-toggle.js` must each leave **exactly one** of `.light-mode` / `.dark-mode` on `<html>`. That invariant is what lets the light palette be declared exactly once in CSS. Four hand-maintained pages carry the head snippet — `index`, `about`, `404`, and `view` — plus the snippet in `_layouts/post.html` for generated post pages. Keep their behavior consistent.
 - Display type is Fraunces and body copy is Roboto, both from **one** combined Google Fonts request. Fraunces is scoped to brand/headings/titles through `--font-handwriting` (a historical name for the display slot) — don't point it at nav pills or body copy.
 - When modifying UI pages, verify desktop + mobile behavior and ensure links still resolve from site root.
 
