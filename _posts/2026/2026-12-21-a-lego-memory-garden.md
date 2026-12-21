@@ -11,4 +11,6 @@ So we made a LEGO version for his first birthday. Turns out a London bus makes f
 
 The plan is to add one little thing he loved that year to a LEGO garden every birthday. No labels. I’m hoping someday he’ll ask us what on earth a bowling ball is doing in a garden.
 
-[Flip through the instructions](/projects/red-ball.html) or [email me for the repo](mailto:chinmay27.deo@gmail.com?subject=LEGO%20Memory%20Garden).
+<iframe class="build-book" src="/projects/red-ball.html" title="Build the red LEGO bowling ball in 19 steps" loading="lazy"></iframe>
+
+[Open the booklet full size](/projects/red-ball.html) or [email me for the repo](mailto:chinmay27.deo@gmail.com?subject=LEGO%20Memory%20Garden).

@@ -481,3 +481,13 @@ summary { padding: 10px 0; }
     margin: 1.5em auto;
     border: 0;
 }
+
+.markdown-body .build-book {
+    display: block;
+    width: 100%;
+    /* Leave space for the booklet’s 535px minimum page height and controls. */
+    height: clamp(645px, 85svh, 760px);
+    margin: 1.5em auto 1em;
+    border: 0;
+    border-radius: var(--radius-sm);
+}
