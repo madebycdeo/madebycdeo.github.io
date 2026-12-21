@@ -472,3 +472,12 @@ summary { padding: 10px 0; }
     .mobile-nav { gap: 10px; }
     .footer-nav { gap: 0 12px; }
 }
+
+.markdown-body .reel {
+    display: block;
+    width: min(100%, 360px);
+    /* Instagram's 4:5 player plus its profile and action bars. */
+    height: calc(min(112.5vw, 450px) + 210px);
+    margin: 1.5em auto;
+    border: 0;
+}
