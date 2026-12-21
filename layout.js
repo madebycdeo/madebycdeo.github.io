@@ -5,7 +5,7 @@
 //   <header data-layout-rail></header>
 //   <footer class="site-footer" data-layout-footer></footer>
 //
-// The active nav item comes from <body data-page="home|about">.
+// The active nav item comes from <body data-page="home|about|projects|post">.
 // Paths are root-absolute so generated pages under /p/ resolve correctly.
 window.Layout = (function () {
     function el(tag, className, text) {
@@ -13,6 +13,12 @@ window.Layout = (function () {
         if (className) node.className = className;
         if (text !== undefined) node.textContent = text;
         return node;
+    }
+
+    function projectsLink() {
+        const link = el('a', '', 'Side projects');
+        link.href = '/side-projects.html';
+        return link;
     }
 
     function buildRail(rail, activePage) {
@@ -39,7 +45,7 @@ window.Layout = (function () {
             search.setAttribute('aria-expanded', 'false');
             const about = el('a', '', 'About');
             about.href = '/about.html';
-            nav.append(search, about);
+            nav.append(search, projectsLink(), about);
             rail.appendChild(nav);
         }
     }
@@ -51,6 +57,7 @@ window.Layout = (function () {
             const home = el('a', '', 'Home');
             home.href = '/index.html';
             nav.appendChild(home);
+            if (activePage !== 'projects') nav.appendChild(projectsLink());
             if (activePage !== 'about') {
                 const about = el('a', '', 'About');
                 about.href = '/about.html';
@@ -73,7 +80,10 @@ window.Layout = (function () {
         const back = document.getElementById('backToWriting');
         if (back && document.referrer) {
             const from = new URL(document.referrer);
-            if (from.origin === location.origin && ['/', '/index.html'].includes(from.pathname)) {
+            if (from.origin === location.origin && from.pathname === '/side-projects.html') {
+                back.href = from.pathname;
+                back.textContent = '← Side projects';
+            } else if (from.origin === location.origin && ['/', '/index.html'].includes(from.pathname)) {
                 back.href = from.pathname + from.search;
                 back.textContent = from.searchParams.has('q') ? '← Search results' : '← Back to writing';
             }

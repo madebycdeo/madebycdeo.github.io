@@ -27,8 +27,14 @@ assert [urlsplit(entry.findtext(f"{ATOM}id")).path for entry in feed.findall(f"{
 ]
 sitemap = ET.parse(site / "sitemap.xml")
 assert {urlsplit(node.text).path for node in sitemap.iter(f"{SITEMAP}loc")} == urls | {
-    "/", "/about.html"
+    "/", "/about.html", "/side-projects.html"
 }
+projects = (site / "side-projects.html").read_text(encoding="utf-8")
+for path in ("2026-12-21-a-lego-memory-garden", "2026-12-21-beep",
+             "2026-11-16-ecovacs-instinct", "2026-12-21-ghostbrush"):
+    assert f'/p/{path}.html' in urls and f'href="/p/{path}.html"' in projects
+assert (site / "projects/red-ball.html").is_file()
+
 for post in posts:
     html = (site / post["url"].lstrip("/")).read_text(encoding="utf-8")
     assert f'<link rel="canonical" href="https://madebycdeo.github.io{post["url"]}">' in html

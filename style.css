@@ -415,7 +415,19 @@ summary { padding: 10px 0; }
 .site-footer { color: var(--text-muted); font-size: 13px; }
 .site-footer p { margin: 0; }
 
+/* Side projects */
+.rail-projects { margin-top: 12px; color: var(--link-color); }
+.footer-nav, .project-links { flex-wrap: wrap; }
+.footer-nav a + a, .mobile-nav a + a { margin-left: 0; }
+.project { display: flow-root; padding: 22px 0 12px; border-top: 1px solid var(--border-color); }
+.project .sketch { float: right; width: clamp(62px, 18vw, 100px); height: clamp(56px, 16vw, 90px); margin: 4px 0 8px 18px; }
+.project h2 a { color: inherit; }
+.project p { margin: 6px 0 0; }
+.project-links { display: flex; gap: 0 22px; font-size: 15px; }
+.project-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
 @media (max-width: 899px) {
+    .rail-projects { display: none; }
     body[data-page="home"] { --page-width: 620px; }
     .home-layout {
         display: block;
@@ -455,6 +467,8 @@ summary { padding: 10px 0; }
     .post-list .sketch { width: 51px; height: 45px; }
     .list-toolbar { justify-content: flex-start; }
 }
-@media (max-width: 350px) {
+@media (max-width: 390px) {
+    [data-page="home"] [data-layout-rail] { flex-wrap: wrap; gap: 4px 8px; }
     .mobile-nav { gap: 10px; }
+    .footer-nav { gap: 0 12px; }
 }
