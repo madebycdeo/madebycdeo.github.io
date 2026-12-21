@@ -139,29 +139,9 @@ window.PostsIndex = window.PostsIndex || (function () {
         const widget = document.createElement('div');
         widget.className = 'heatmap-widget';
 
-        const picker = document.createElement('div');
-        picker.className = 'years';
-        widget.append(picker);
-        const selected = Number(new URLSearchParams(location.search).get('month')?.slice(0, 4));
-        const initial = years.includes(selected) ? selected : years[0];
         years.forEach((year) => {
             const yearSection = document.createElement('div');
             yearSection.className = 'heatmap-year';
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.textContent = year;
-            button.setAttribute('aria-pressed', String(initial === year));
-            yearSection.classList.toggle('selected', initial === year);
-            button.onclick = () => {
-                const prevBtn = picker.querySelector('[aria-pressed=true]');
-                const prevYear = widget.querySelector('.heatmap-year.selected');
-                if (prevBtn) prevBtn.setAttribute('aria-pressed', 'false');
-                if (prevYear) prevYear.classList.remove('selected');
-                button.setAttribute('aria-pressed', 'true');
-                yearSection.classList.add('selected');
-            };
-            picker.append(button);
-
             const yearLabel = document.createElement('span');
             yearLabel.className = 'heatmap-year-label';
             yearLabel.textContent = year;

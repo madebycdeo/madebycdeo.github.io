@@ -54,9 +54,9 @@ layout: null
             <aside class="calendar-rail" aria-label="Archive calendar and navigation">
                 <div class="calendar-rail-head">
                     <h2 class="rail-heading">Archive</h2>
-                    <button id="calendarToggle" type="button" aria-controls="calendar" aria-expanded="false">Calendar</button>
+                    <h2 class="mobile-calendar-heading">Writing calendar</h2>
                 </div>
-                <div id="calendar" class="monthly-heatmap-root" hidden></div>
+                <div id="calendar" class="monthly-heatmap-root"></div>
                 <div class="rail-meta">
                     <div class="rail-about-block">
                         <a class="rail-about" href="/about.html">About</a>
@@ -145,7 +145,10 @@ layout: null
             const page = parseInt(params.get('page'), 10);
             // ?month=YYYY-MM is what the heatmap cells link to.
             const month = params.get('month');
-            if (q) searchInput.value = q;
+            if (q) {
+                searchInput.value = q;
+                setSearchOpen(true);
+            }
             if (Number.isInteger(page) && page > 0) currentPage = page;
             activeMonth = /^\d{4}-(0[1-9]|1[0-2])$/.test(month || '') ? month : null;
             updateClearButton();
@@ -203,20 +206,47 @@ layout: null
             }
         }
 
-        const calendar = document.getElementById('calendar');
-        const toggle = document.getElementById('calendarToggle');
         const desktop = matchMedia('(min-width: 900px)');
-        function showCalendar(open) {
-            calendar.hidden = !open;
-            toggle.setAttribute('aria-expanded', String(open));
+        const home = document.querySelector('.home-layout');
+        const rail = document.querySelector('.calendar-rail');
+        const archive = document.querySelector('.archive-section');
+        const search = document.getElementById('search');
+        const searchButton = document.querySelector('.mobile-nav button');
+
+        function setSearchOpen(open) {
+            search.hidden = !desktop.matches && !open;
+            searchButton.setAttribute('aria-expanded', String(!search.hidden));
+            searchButton.textContent = open && !desktop.matches ? 'Close' : 'Search';
         }
-        showCalendar(desktop.matches);
-        desktop.addEventListener('change', () => showCalendar(desktop.matches));
-        toggle.onclick = () => showCalendar(calendar.hidden);
+
+        // Keep tab order aligned with the layout and reuse the same search field.
+        function arrangeHome() {
+            const focused = document.activeElement === searchInput;
+            if (desktop.matches) {
+                archive.before(rail);
+                rail.querySelector('.rail-meta').append(search);
+            } else {
+                home.prepend(search);
+                home.append(rail);
+            }
+            setSearchOpen(focused || !!searchInput.value);
+            if (focused) searchInput.focus();
+        }
+        arrangeHome();
+        desktop.addEventListener('change', arrangeHome);
 
         function openSearch() {
+            setSearchOpen(true);
             searchInput.focus();
         }
+
+        function closeSearch() {
+            if (searchInput.value) resetSearch();
+            setSearchOpen(false);
+            searchButton.focus();
+        }
+
+        searchButton.onclick = () => search.hidden ? openSearch() : closeSearch();
 
         function renderPosts() {
             const filteredPosts = matchingPosts();
@@ -346,8 +376,9 @@ layout: null
                 event.preventDefault();
                 openSearch();
                 searchInput.select();
-            } else if (event.key === 'Escape' && active === searchInput && searchInput.value) {
-                resetSearch();
+            } else if (event.key === 'Escape' && active === searchInput) {
+                if (!desktop.matches) closeSearch();
+                else if (searchInput.value) resetSearch();
             }
         });
 

@@ -29,6 +29,19 @@ window.Layout = (function () {
         </svg>`;
         brand.append('Chinmay Deo');
         rail.appendChild(brand);
+
+        if (activePage === 'home') {
+            const nav = el('nav', 'mobile-nav');
+            nav.setAttribute('aria-label', 'Site navigation');
+            const search = el('button', '', 'Search');
+            search.type = 'button';
+            search.setAttribute('aria-controls', 'search');
+            search.setAttribute('aria-expanded', 'false');
+            const about = el('a', '', 'About');
+            about.href = '/about.html';
+            nav.append(search, about);
+            rail.appendChild(nav);
+        }
     }
 
     function buildFooter(footer, activePage) {
