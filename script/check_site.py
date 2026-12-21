@@ -47,7 +47,7 @@ for post in posts:
 for drawing in ("desk", "lost", "search"):
     ET.parse(site / "ink" / f"{drawing}.svg")
 
-for filename in ("index.html", "view.html", "404.html", "layout.js", "style.css", "monthly-heatmap.js"):
+for filename in ("index.html", "view.html", "404.html", "layout.js", "style.css", "monthly-heatmap.js", "favicon.svg"):
     assert (site / filename).is_file(), filename
 
 print(f"Verified {len(posts)} post pages, archive metadata, feed, and sitemap.")

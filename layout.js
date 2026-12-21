@@ -31,19 +31,26 @@ window.Layout = (function () {
         </svg>`;
         brand.append('Chinmay Deo');
         rail.appendChild(brand);
-
-        const nav = el('nav');
-        nav.setAttribute('aria-label', 'Primary');
-        const search = el('a', '', 'Search');
-        search.href = '/index.html#search';
-        const about = el('a', '', 'About');
-        about.href = '/about.html';
-        if (activePage === 'about') about.setAttribute('aria-current', 'page');
-        nav.append(search, about);
-        rail.appendChild(nav);
     }
 
-    function buildFooter(footer) {
+    function buildFooter(footer, activePage) {
+        if (activePage !== 'home') {
+            const nav = el('nav', 'footer-nav');
+            nav.setAttribute('aria-label', 'Site navigation');
+            const home = el('a', '', 'Home');
+            home.href = '/index.html';
+            nav.appendChild(home);
+            if (activePage !== 'about') {
+                const about = el('a', '', 'About');
+                about.href = '/about.html';
+                nav.appendChild(about);
+            }
+            const search = el('a', '', 'Search');
+            search.href = '/index.html#search';
+            nav.appendChild(search);
+            footer.appendChild(nav);
+        }
+
         footer.appendChild(el('p', null,
             'All writing is personal. Views are my own and do not represent my employer, friends, or family.'));
 
@@ -80,7 +87,7 @@ window.Layout = (function () {
         });
         document.querySelectorAll('[data-layout-footer]').forEach((footer) => {
             footer.innerHTML = '';
-            buildFooter(footer);
+            buildFooter(footer, activePage);
         });
     }
 

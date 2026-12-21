@@ -22,7 +22,7 @@ layout: null
     <link rel="canonical" href="https://madebycdeo.github.io/">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Chinmay Deo","url":"https://madebycdeo.github.io/","description":"Personal blog of Chinmay Deo — short posts on learning, tech, and life.","author":{"@type":"Person","name":"Chinmay Deo","url":"https://madebycdeo.github.io/about.html"}}</script>
     <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}var l=t!=='dark';document.documentElement.classList.add(l?'light-mode':'dark-mode')})();</script>
-    <link rel="icon" type="image/png" href="legohat_logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate" type="application/atom+xml" title="Chinmay Deo — Writing" href="feed.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,15 +33,6 @@ layout: null
 <body data-page="home">
     <header data-layout-rail></header>
     <main>
-        <div id="search" hidden>
-            <div class="search-container">
-                <label for="searchInput" class="sr-only">Search posts</label>
-                <input type="text" id="searchInput" class="search" placeholder="Search writing…"
-                    aria-label="Search posts" autocomplete="off" spellcheck="false">
-                <button type="button" id="clearSearch" class="clear-search" aria-label="Clear search" hidden>✕</button>
-            </div>
-            <button id="closeSearch">Close</button>
-        </div>
         <div class="home-layout">
             {% assign latest = site.data.latest_post %}
             {% if latest %}
@@ -60,12 +51,23 @@ layout: null
                 <a class="continue" href="{{ latest.url }}">Keep reading →</a>
             </article>
             {% endif %}
-            <aside class="calendar-rail" aria-label="Archive calendar">
+            <aside class="calendar-rail" aria-label="Archive calendar and navigation">
                 <div class="calendar-rail-head">
                     <h2 class="rail-heading">Archive</h2>
                     <button id="calendarToggle" type="button" aria-controls="calendar" aria-expanded="false">Calendar</button>
                 </div>
                 <div id="calendar" class="monthly-heatmap-root" hidden></div>
+                <div class="rail-meta">
+                    <a class="rail-about" href="/about.html">About</a>
+                    <div id="search">
+                        <div class="search-container">
+                            <label for="searchInput" class="sr-only">Search writing</label>
+                            <input type="text" id="searchInput" class="search" placeholder="Search writing…"
+                                aria-label="Search writing" autocomplete="off" spellcheck="false">
+                            <button type="button" id="clearSearch" class="clear-search" aria-label="Clear search" hidden>✕</button>
+                        </div>
+                    </div>
+                </div>
             </aside>
             <section class="archive-section" aria-labelledby="archiveHeading">
                 <div class="section-head">
@@ -140,10 +142,7 @@ layout: null
             const page = parseInt(params.get('page'), 10);
             // ?month=YYYY-MM is what the heatmap cells link to.
             const month = params.get('month');
-            if (q) {
-                searchBox.hidden = false;
-                searchInput.value = q;
-            }
+            if (q) searchInput.value = q;
             if (Number.isInteger(page) && page > 0) currentPage = page;
             activeMonth = /^\d{4}-(0[1-9]|1[0-2])$/.test(month || '') ? month : null;
             updateClearButton();
@@ -212,21 +211,9 @@ layout: null
         desktop.addEventListener('change', () => showCalendar(desktop.matches));
         toggle.onclick = () => showCalendar(calendar.hidden);
 
-        const searchBox = document.getElementById('search');
         function openSearch() {
-            searchBox.hidden = false;
             searchInput.focus();
         }
-        const searchLink = document.querySelector('a[href="/index.html#search"]');
-        searchLink.onclick = event => {
-            event.preventDefault();
-            openSearch();
-        };
-        document.getElementById('closeSearch').onclick = () => {
-            resetSearch();
-            searchBox.hidden = true;
-            searchLink.focus();
-        };
 
         function renderPosts() {
             const filteredPosts = matchingPosts();
