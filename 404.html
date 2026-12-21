@@ -16,18 +16,15 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body data-page="404">
+    <header data-layout-rail></header>
     <main class="main-panel notfound-panel">
         <header class="page-header">
-            <h1>404 — Page not found</h1>
+            <h1><span class="sketch" aria-hidden="true" style="--drawing:url('/ink/lost.svg')"></span>404 — Page not found</h1>
         </header>
         <p>The page you're looking for doesn't exist, or it may have moved.</p>
-        <p class="notfound-hint">
-            Posts live at <code>/p/&lt;post-slug&gt;.html</code>. Older
-            <code>view.html?post=…</code> links redirect there automatically.
-        </p>
         <nav class="notfound-links" aria-label="Where to go next">
-            <a href="/index.html">🏠 All posts</a>
-            <a href="/about.html">👤 About me</a>
+            <a href="/index.html">← All posts</a>
+            <a href="/about.html">About me</a>
         </nav>
         <footer class="site-footer" data-layout-footer></footer>
     </main>

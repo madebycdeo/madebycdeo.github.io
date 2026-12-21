@@ -43,52 +43,55 @@
 </head>
 <body data-page="post">
     <div class="app-shell">
-        <aside class="left-rail" data-layout-rail></aside>
+        <header data-layout-rail></header>
 
         <main class="main-panel">
-            <header class="page-header page-header-slim">
-                <a href="/index.html" class="back-link" style="margin: 0;">← Back to Posts</a>
-            </header>
-
             <article class="markdown-body">
-                <h1 class="post-reader-title">{{ page.title | escape }}</h1>
-                <div class="post-meta"><time datetime="{{ page.summary.date }}">{{ page.date | date: "%B %-d, %Y" }}</time><span class="post-meta-sep" aria-hidden="true">&middot;</span><span>{{ page.summary.minutes }} min read</span></div>
+                <div class="post-meta"><time datetime="{{ page.summary.date }}">{{ page.date | date: "%B %-d, %Y" }}</time> · {{ page.summary.minutes }} min read</div>
+                <h1 class="post-reader-title">{% if page.summary.sketch %}<span class="sketch" aria-hidden="true" style="--drawing:url('{{ page.summary.sketch }}')"></span>{% endif %}{{ page.title | escape }}</h1>
                 {% if content contains 'class="language-chart"' %}
                 <p><em>Interactive charts have been retired. The original chart data is shown below.</em></p>
                 {% endif %}
 {{ content }}
             </article>
 
-            <div class="share-row" aria-label="Share this post">
-                <span class="share-label">Share</span>
-                <a class="share-link" href="https://news.ycombinator.com/submitlink?u={{ absolute_url | url_encode }}&amp;t={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer">Hacker News</a>
-                <a class="share-link" href="https://twitter.com/intent/tweet?url={{ absolute_url | url_encode }}&amp;text={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer">X</a>
-                <a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ absolute_url | url_encode }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <button type="button" class="share-link share-copy" data-copy-url="{{ absolute_url | escape }}">Copy link</button>
+            <div class="post-end">
+                <a id="backToWriting" href="/index.html?month={{ page.summary.date | slice: 0, 7 }}">← {{ page.date | date: "%B %Y" }}</a>
+                <details><summary>Share</summary>
+                    <div class="share-row" aria-label="Share this post">
+                        <span class="share-label">Share</span>
+                        <a class="share-link" href="https://news.ycombinator.com/submitlink?u={{ absolute_url | url_encode }}&amp;t={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer">Hacker News</a>
+                        <a class="share-link" href="https://twitter.com/intent/tweet?url={{ absolute_url | url_encode }}&amp;text={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer">X</a>
+                        <a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ absolute_url | url_encode }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <button type="button" class="share-link share-copy" data-copy-url="{{ absolute_url | escape }}">Copy link</button>
+                    </div>
+                </details>
             </div>
-
-            <nav class="post-nav" aria-label="Post navigation">
-                {% if page.newer_post %}
-                <a class="visible post-nav-item-newer" href="{{ page.newer_post.url }}"><span class="post-nav-dir">← Newer</span><span class="post-nav-title">{{ page.newer_post.title | escape }}</span></a>
-                {% else %}<span></span>{% endif %}
-                {% if page.older_post %}
-                <a class="visible post-nav-item-older" href="{{ page.older_post.url }}"><span class="post-nav-dir">Older →</span><span class="post-nav-title">{{ page.older_post.title | escape }}</span></a>
-                {% else %}<span></span>{% endif %}
-            </nav>
-{% if page.related_posts.size > 0 %}
-            <section class="related-posts-section" aria-label="Related posts">
-                <h2 class="related-posts-heading">Related Posts</h2>
-                <div class="related-posts-grid">
-                    {% for post in page.related_posts %}
-                    <a class="related-post-card" href="{{ post.url }}">
-                        <div class="related-post-title">{{ post.title | escape }}</div>
-                        <div><span class="post-date">{{ post.date | date: "%B %-d, %Y" }}</span></div>
-                        {% if post.excerpt != "" %}<div class="related-post-excerpt">{{ post.excerpt | slice: 0, 100 | rstrip | escape }}…</div>{% endif %}
-                    </a>
-                    {% endfor %}
-                </div>
-            </section>
-            {% endif %}
+            <details>
+                <summary>More writing</summary>
+                <nav class="post-nav" aria-label="Post navigation">
+                    {% if page.newer_post %}
+                    <a class="visible post-nav-item-newer" href="{{ page.newer_post.url }}"><span class="post-nav-dir">← Newer</span><span class="post-nav-title">{{ page.newer_post.title | escape }}</span></a>
+                    {% else %}<span></span>{% endif %}
+                    {% if page.older_post %}
+                    <a class="visible post-nav-item-older" href="{{ page.older_post.url }}"><span class="post-nav-dir">Older →</span><span class="post-nav-title">{{ page.older_post.title | escape }}</span></a>
+                    {% else %}<span></span>{% endif %}
+                </nav>
+                {% if page.related_posts.size > 0 %}
+                <section class="related-posts-section" aria-label="Related posts">
+                    <h2 class="related-posts-heading">Related Posts</h2>
+                    <div class="related-posts-grid">
+                        {% for post in page.related_posts %}
+                        <a class="related-post-card" href="{{ post.url }}">
+                            <div class="related-post-title">{{ post.title | escape }}</div>
+                            <div><span class="post-date">{{ post.date | date: "%B %-d, %Y" }}</span></div>
+                            {% if post.excerpt != "" %}<div class="related-post-excerpt">{{ post.excerpt | slice: 0, 100 | rstrip | escape }}…</div>{% endif %}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+            </details>
             <footer class="site-footer" data-layout-footer></footer>
         </main>
     </div>

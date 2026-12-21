@@ -61,7 +61,6 @@ window.PostsIndex = window.PostsIndex || (function () {
 })();
 
 (function () {
-    const MONTH_LABELS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
     const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     function toMonthKey(dateValue) {
@@ -83,7 +82,7 @@ window.PostsIndex = window.PostsIndex || (function () {
         return 1;
     }
 
-    let cellIndex = 0;
+
     function createCell(year, monthIndex, count, level) {
         const monthKey = `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
         const label = `${monthKey} (${MONTH_NAMES[monthIndex]} ${year}): ${count} post${count === 1 ? '' : 's'}`;
@@ -107,14 +106,16 @@ window.PostsIndex = window.PostsIndex || (function () {
         }
 
         cell.className = `heatmap-cell heatmap-level-${level}`;
-        cell.style.animationDelay = `${cellIndex * 0.03}s`;
-        cellIndex++;
+        cell.dataset.month = MONTH_NAMES[monthIndex];
+        if (count && new URLSearchParams(location.search).get('month') === monthKey) {
+            cell.setAttribute('aria-current', 'true');
+        }
         cell.title = label;
         return cell;
     }
 
     function renderHeatmap(root, posts) {
-        cellIndex = 0;
+
         const counts = new Map();
         let maxCount = 0;
 
@@ -149,7 +150,7 @@ window.PostsIndex = window.PostsIndex || (function () {
         monthCorner.className = 'heatmap-corner';
         monthHeader.appendChild(monthCorner);
 
-        MONTH_LABELS.forEach((month) => {
+        MONTH_NAMES.forEach((month) => {
             const label = document.createElement('span');
             label.className = 'heatmap-month-label';
             label.textContent = month;
@@ -157,9 +158,25 @@ window.PostsIndex = window.PostsIndex || (function () {
         });
         widget.appendChild(monthHeader);
 
+        const picker = document.createElement('div');
+        picker.className = 'years';
+        widget.append(picker);
+        const selected = Number(new URLSearchParams(location.search).get('month')?.slice(0, 4));
+        const initial = years.includes(selected) ? selected : years[0];
         years.forEach((year) => {
             const row = document.createElement('div');
             row.className = 'heatmap-row';
+            const button = document.createElement('button');
+            button.textContent = year;
+            button.setAttribute('aria-pressed', String(initial === year));
+            row.classList.toggle('selected', initial === year);
+            button.onclick = () => {
+                picker.querySelector('[aria-pressed=true]').setAttribute('aria-pressed', 'false');
+                widget.querySelector('.selected').classList.remove('selected');
+                button.setAttribute('aria-pressed', 'true');
+                row.classList.add('selected');
+            };
+            picker.append(button);
 
             const yearLabel = document.createElement('span');
             yearLabel.className = 'heatmap-year-label';
@@ -175,19 +192,6 @@ window.PostsIndex = window.PostsIndex || (function () {
 
             widget.appendChild(row);
         });
-
-        const legend = document.createElement('div');
-        legend.className = 'heatmap-legend';
-        legend.innerHTML = `
-            <span>Less</span>
-            <span class="heatmap-cell heatmap-level-0" aria-hidden="true"></span>
-            <span class="heatmap-cell heatmap-level-1" aria-hidden="true"></span>
-            <span class="heatmap-cell heatmap-level-2" aria-hidden="true"></span>
-            <span class="heatmap-cell heatmap-level-3" aria-hidden="true"></span>
-            <span class="heatmap-cell heatmap-level-4" aria-hidden="true"></span>
-            <span>More</span>
-        `;
-        widget.appendChild(legend);
 
         root.innerHTML = '';
         root.appendChild(widget);

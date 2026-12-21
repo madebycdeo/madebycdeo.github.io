@@ -1,4 +1,4 @@
-// Shared layout module: builds the left rail (brand, nav, heatmap widget) and
+// Shared layout module: builds the header (brand and nav) and
 // the site footer so each page only carries its unique content.
 //
 // Mount points:
@@ -10,11 +10,6 @@
 // Load this BEFORE monthly-heatmap.js and theme-toggle.js so the heatmap mount
 // point and #themeToggle exist when those scripts initialize.
 window.Layout = (function () {
-    const NAV_ITEMS = [
-        { key: 'home', href: '/index.html', icon: '🏠', label: 'Home' },
-        { key: 'about', href: '/about.html', icon: '👤', label: 'About me' },
-    ];
-
     function el(tag, className, text) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -25,40 +20,27 @@ window.Layout = (function () {
     function buildRail(rail, activePage) {
         const brand = el('a', 'rail-brand');
         brand.href = '/index.html';
-        const logo = el('img', 'site-logo');
-        logo.src = '/legohat_logo.png';
-        logo.alt = 'Logo';
-        brand.appendChild(logo);
-        brand.appendChild(el('span', null, 'Chinmay Deo'));
+        brand.innerHTML = `<svg viewBox="0 0 36 45" aria-hidden="true">
+          <g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.85">
+            <path d="M6 29l5-7-2-12Q8 3 16 3q8 0 8 7l-2 12 6 7" opacity=".54"/>
+            <path d="M5 30q2-5 8-7.5l-2-11C10 4 14 2 19 2s9 2.8 8 9l-2 11.5c4 1.7 6 4 6 7.5"/>
+            <path d="M2.5 28.5Q2 27 4 27h28q2 0 1.5 2L30 41H6Z" fill="currentColor"/>
+            <path d="M4 28.5h6m16 0h6" stroke="var(--bg-color)" stroke-width="1"/>
+            <path d="M7 38.5h21" stroke="var(--bg-color)" stroke-width=".75" opacity=".55"/>
+          </g>
+        </svg>`;
+        brand.append('Chinmay Deo');
         rail.appendChild(brand);
 
-        const nav = el('nav', 'rail-nav');
+        const nav = el('nav');
         nav.setAttribute('aria-label', 'Primary');
-        NAV_ITEMS.forEach((item) => {
-            const link = el('a', item.key === activePage ? 'active' : null);
-            link.href = item.href;
-            const icon = el('span', null, item.icon);
-            icon.setAttribute('aria-hidden', 'true');
-            link.appendChild(icon);
-            link.appendChild(document.createTextNode(' ' + item.label));
-            nav.appendChild(link);
-        });
+        const search = el('a', '', 'Search');
+        search.href = '/index.html#search';
+        const about = el('a', '', 'About');
+        about.href = '/about.html';
+        if (activePage === 'about') about.setAttribute('aria-current', 'page');
+        nav.append(search, about);
         rail.appendChild(nav);
-
-        const widget = el('section', 'rail-widget');
-        widget.appendChild(el('h2', 'rail-section-title', 'Writing Consistency'));
-        const heatmapRoot = el('div', 'monthly-heatmap-root');
-        heatmapRoot.setAttribute('aria-live', 'polite');
-        widget.appendChild(heatmapRoot);
-        const hatTip = el('p', 'rail-hat-tip', 'Hat tip to ');
-        const githubLink = el('a', null, 'GitHub');
-        githubLink.href = 'https://github.com';
-        githubLink.target = '_blank';
-        githubLink.rel = 'noopener noreferrer';
-        hatTip.appendChild(githubLink);
-        hatTip.appendChild(document.createTextNode(' for the original contribution graph inspiration.'));
-        widget.appendChild(hatTip);
-        rail.appendChild(widget);
     }
 
     function buildFooter(footer) {
@@ -82,6 +64,16 @@ window.Layout = (function () {
 
     function mount() {
         const activePage = document.body ? document.body.getAttribute('data-page') : null;
+        // Direct visits fall back to the post month. Preserve archive filters
+        // for readers who came here from a list on this site.
+        const back = document.getElementById('backToWriting');
+        if (back && document.referrer) {
+            const from = new URL(document.referrer);
+            if (from.origin === location.origin && ['/', '/index.html'].includes(from.pathname)) {
+                back.href = from.pathname + from.search;
+                back.textContent = from.searchParams.has('q') ? '← Search results' : '← Back to writing';
+            }
+        }
         document.querySelectorAll('[data-layout-rail]').forEach((rail) => {
             rail.innerHTML = '';
             buildRail(rail, activePage);

@@ -32,6 +32,8 @@ Jekyll::Hooks.register :site, :post_read do |site|
       "title" => post.data["title"], "date" => date, "filename" => filename,
       "url" => post.url, "excerpt" => excerpt, "minutes" => [(words + 100) / 200, 1].max
     }
+    sketch = "ink/#{File.basename(filename, ".md")}.svg"
+    post.data["summary"]["sketch"] = "/#{sketch}" if File.file?(File.join(site.source, sketch))
   end
 
   ordered = posts.sort_by { |post| [-post.date.to_i, post.data["summary"]["filename"]] }
@@ -52,5 +54,6 @@ Jekyll::Hooks.register :site, :post_read do |site|
     related = matches.empty? ? candidates : matches.sort_by { |other| [-scores[other], other] }
     post.data["related_posts"] = related.first(3).map { |other| summaries[other] }
   end
+  site.data["latest_post"] = ordered.first
   site.data["post_index"] = summaries
 end

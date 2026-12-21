@@ -36,6 +36,16 @@ for post in posts:
     assert 'class="post-reader-title"' in html
     assert 'src="/charts.js"' not in html and "cdn.jsdelivr.net/npm/chart.js" not in html
     assert post["minutes"] >= 1
+    sketch = f"ink/{Path(post['filename']).stem}.svg"
+    if Path(sketch).is_file():
+        assert post["sketch"] == "/" + sketch
+        assert post["sketch"] in html
+        ET.parse(site / sketch)
+    else:
+        assert "sketch" not in post
+
+for drawing in ("desk", "lost", "search"):
+    ET.parse(site / "ink" / f"{drawing}.svg")
 
 for filename in ("index.html", "view.html", "404.html", "layout.js", "style.css", "monthly-heatmap.js"):
     assert (site / filename).is_file(), filename
