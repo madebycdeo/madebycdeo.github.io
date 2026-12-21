@@ -1,12 +1,8 @@
 // Theme toggle. The inline <head> snippet has already applied either
-// `light-mode` or `dark-mode` (honouring localStorage first, then the OS
-// preference), so this only keeps that class in sync with the switch.
+// `light-mode` or `dark-mode` (defaulting to light unless localStorage stores
+// 'dark'), so this only keeps that class in sync with the switch.
 const themeToggle = document.getElementById('themeToggle');
 const htmlElement = document.documentElement;
-
-function prefersLight() {
-    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
-}
 
 function storedTheme() {
     try {

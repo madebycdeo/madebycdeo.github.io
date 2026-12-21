@@ -2,7 +2,7 @@
 // the site footer so each page only carries its unique content.
 //
 // Mount points:
-//   <aside class="left-rail" data-layout-rail></aside>
+//   <header data-layout-rail></header>
 //   <footer class="site-footer" data-layout-footer></footer>
 //
 // The active nav item comes from <body data-page="home|about">.

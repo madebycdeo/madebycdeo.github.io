@@ -73,13 +73,12 @@ window.PostsIndex = window.PostsIndex || (function () {
         return { year, monthIndex };
     }
 
-    function getLevel(count, maxCount) {
-        if (count <= 0 || maxCount <= 0) return 0;
-        if (count === maxCount) return 4;
-        const ratio = count / maxCount;
-        if (ratio >= 0.75) return 3;
-        if (ratio >= 0.4) return 2;
-        return 1;
+    function getLevel(count) {
+        if (count <= 0) return 0;
+        if (count <= 2) return 1;
+        if (count <= 4) return 2;
+        if (count <= 7) return 3;
+        return 4;
     }
 
 
@@ -117,15 +116,12 @@ window.PostsIndex = window.PostsIndex || (function () {
     function renderHeatmap(root, posts) {
 
         const counts = new Map();
-        let maxCount = 0;
 
         posts.forEach((post) => {
             const parsed = toMonthKey(post.date);
             if (!parsed) return;
             const key = `${parsed.year}-${parsed.monthIndex}`;
-            const newCount = (counts.get(key) || 0) + 1;
-            counts.set(key, newCount);
-            if (newCount > maxCount) maxCount = newCount;
+            counts.set(key, (counts.get(key) || 0) + 1);
         });
 
         const yearSet = new Set();
@@ -143,55 +139,60 @@ window.PostsIndex = window.PostsIndex || (function () {
         const widget = document.createElement('div');
         widget.className = 'heatmap-widget';
 
-        const monthHeader = document.createElement('div');
-        monthHeader.className = 'heatmap-months';
-
-        const monthCorner = document.createElement('span');
-        monthCorner.className = 'heatmap-corner';
-        monthHeader.appendChild(monthCorner);
-
-        MONTH_NAMES.forEach((month) => {
-            const label = document.createElement('span');
-            label.className = 'heatmap-month-label';
-            label.textContent = month;
-            monthHeader.appendChild(label);
-        });
-        widget.appendChild(monthHeader);
-
         const picker = document.createElement('div');
         picker.className = 'years';
         widget.append(picker);
         const selected = Number(new URLSearchParams(location.search).get('month')?.slice(0, 4));
         const initial = years.includes(selected) ? selected : years[0];
         years.forEach((year) => {
-            const row = document.createElement('div');
-            row.className = 'heatmap-row';
+            const yearSection = document.createElement('div');
+            yearSection.className = 'heatmap-year';
             const button = document.createElement('button');
+            button.type = 'button';
             button.textContent = year;
             button.setAttribute('aria-pressed', String(initial === year));
-            row.classList.toggle('selected', initial === year);
+            yearSection.classList.toggle('selected', initial === year);
             button.onclick = () => {
-                picker.querySelector('[aria-pressed=true]').setAttribute('aria-pressed', 'false');
-                widget.querySelector('.selected').classList.remove('selected');
+                const prevBtn = picker.querySelector('[aria-pressed=true]');
+                const prevYear = widget.querySelector('.heatmap-year.selected');
+                if (prevBtn) prevBtn.setAttribute('aria-pressed', 'false');
+                if (prevYear) prevYear.classList.remove('selected');
                 button.setAttribute('aria-pressed', 'true');
-                row.classList.add('selected');
+                yearSection.classList.add('selected');
             };
             picker.append(button);
 
             const yearLabel = document.createElement('span');
             yearLabel.className = 'heatmap-year-label';
             yearLabel.textContent = year;
-            row.appendChild(yearLabel);
+            yearSection.appendChild(yearLabel);
 
+            const grid = document.createElement('div');
+            grid.className = 'heatmap-year-grid';
             for (let monthIndex = 0; monthIndex < 12; monthIndex += 1) {
                 const key = `${year}-${monthIndex}`;
                 const count = counts.get(key) || 0;
-                const level = getLevel(count, maxCount);
-                row.appendChild(createCell(year, monthIndex, count, level));
+                const level = getLevel(count);
+                grid.appendChild(createCell(year, monthIndex, count, level));
             }
+            yearSection.appendChild(grid);
 
-            widget.appendChild(row);
+            widget.appendChild(yearSection);
         });
+
+        const legend = document.createElement('div');
+        legend.className = 'heatmap-legend';
+        legend.setAttribute('aria-hidden', 'true');
+        legend.innerHTML = `
+            <span>Less</span>
+            <span class="heatmap-cell heatmap-level-0"></span>
+            <span class="heatmap-cell heatmap-level-1"></span>
+            <span class="heatmap-cell heatmap-level-2"></span>
+            <span class="heatmap-cell heatmap-level-3"></span>
+            <span class="heatmap-cell heatmap-level-4"></span>
+            <span>More</span>
+        `;
+        widget.appendChild(legend);
 
         root.innerHTML = '';
         root.appendChild(widget);

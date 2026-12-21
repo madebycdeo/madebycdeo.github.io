@@ -42,42 +42,56 @@ layout: null
             </div>
             <button id="closeSearch">Close</button>
         </div>
-        {% assign latest = site.data.latest_post %}
-        {% if latest %}
-        <article id="latestPost" data-url="{{ latest.url }}">
-            <time datetime="{{ latest.summary.date }}">{{ latest.date | date: "%B %-d, %Y" }}</time>
-            <h1>{% if latest.summary.sketch %}<span class="sketch" aria-hidden="true" style="--drawing:url('{{ latest.summary.sketch }}')"></span>{% endif %}<a href="{{ latest.url }}">{{ latest.title | escape }}</a></h1>
-            {% assign body_html = latest.content | markdownify %}
-            {% if body_html contains '<p>' %}
-            <p>{{ body_html | split: '<p>' | shift | first | split: '</p>' | first }}</p>
-            {% else %}
-            <p>{{ latest.summary.excerpt | escape }}</p>
+        <div class="home-layout">
+            {% assign latest = site.data.latest_post %}
+            {% if latest %}
+            <article id="latestPost" data-url="{{ latest.url }}">
+                <div class="latest-meta">
+                    <span class="latest-label">Latest</span>
+                    <time datetime="{{ latest.summary.date }}">{{ latest.date | date: "%B %-d, %Y" }}</time>
+                </div>
+                <h1>{% if latest.summary.sketch %}<span class="sketch" aria-hidden="true" style="--drawing:url('{{ latest.summary.sketch }}')"></span>{% endif %}<a href="{{ latest.url }}">{{ latest.title | escape }}</a></h1>
+                {% assign body_html = latest.content | markdownify %}
+                {% if body_html contains '<p>' %}
+                <p>{{ body_html | split: '<p>' | shift | first | split: '</p>' | first }}</p>
+                {% else %}
+                <p>{{ latest.summary.excerpt | escape }}</p>
+                {% endif %}
+                <a class="continue" href="{{ latest.url }}">Keep reading →</a>
+            </article>
             {% endif %}
-            <a class="continue" href="{{ latest.url }}">Keep reading →</a>
-        </article>
-        {% endif %}
-        <div class="section-head">
-            <h2 id="archiveHeading">Writing</h2>
-            <button id="calendarToggle" aria-controls="calendar" aria-expanded="false">Calendar</button>
+            <aside class="calendar-rail" aria-label="Archive calendar">
+                <div class="calendar-rail-head">
+                    <h2 class="rail-heading">Archive</h2>
+                    <button id="calendarToggle" type="button" aria-controls="calendar" aria-expanded="false">Calendar</button>
+                </div>
+                <div id="calendar" class="monthly-heatmap-root" hidden></div>
+            </aside>
+            <section class="archive-section" aria-labelledby="archiveHeading">
+                <div class="section-head">
+                    <h2 id="archiveHeading">Writing</h2>
+                    <div class="list-toolbar">
+                        <span id="resultCount" class="result-count" role="status"></span>
+                        <div id="monthFilter" class="month-filter" hidden>
+                            <button type="button" id="clearMonth" class="month-filter-clear" aria-label="Remove month filter">All months ×</button>
+                        </div>
+                    </div>
+                </div>
+                <ul id="postList" class="post-list" aria-labelledby="archiveHeading"></ul>
+                <div class="archive-footer">
+                    <div class="pagination">
+                        <button id="prevBtn" class="nav-btn" disabled>← Newer</button>
+                        <span id="pageInfo"></span>
+                        <button id="nextBtn" class="nav-btn">Older →</button>
+                    </div>
+                    <button type="button" id="surpriseBtn">Surprise me ↗</button>
+                </div>
+            </section>
         </div>
-        <div id="calendar" class="monthly-heatmap-root" hidden></div>
-        <div class="list-toolbar">
-            <span id="resultCount" class="result-count" role="status"></span>
-            <div id="monthFilter" class="month-filter" hidden>
-                <button type="button" id="clearMonth" class="month-filter-clear" aria-label="Remove month filter">All months</button>
-            </div>
-        </div>
-        <ul id="postList" class="post-list" aria-labelledby="archiveHeading"></ul>
-        <div class="pagination">
-            <button id="prevBtn" class="nav-btn" disabled>← Newer</button>
-            <span id="pageInfo"></span>
-            <button id="nextBtn" class="nav-btn">Older →</button>
-        </div>
-        <button id="surpriseBtn">Surprise me ↗</button>
     </main>
     <footer class="site-footer" data-layout-footer></footer>
 
-    <script src="layout.js"></script>
+    <script src="/layout.js"></script>
     <script src="/monthly-heatmap.js"></script>
     <script src="/theme-toggle.js"></script>
     <script>
@@ -189,7 +203,7 @@ layout: null
 
         const calendar = document.getElementById('calendar');
         const toggle = document.getElementById('calendarToggle');
-        const desktop = matchMedia('(min-width: 641px)');
+        const desktop = matchMedia('(min-width: 900px)');
         function showCalendar(open) {
             calendar.hidden = !open;
             toggle.setAttribute('aria-expanded', String(open));
