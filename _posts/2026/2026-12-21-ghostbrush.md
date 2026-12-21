@@ -1,16 +1,16 @@
 ---
-title: We started an F1 meme account in the off-season
+title: Drawing with code
 date: 2026-12-21
 ---
 
-When would be a good time to start an Instagram account making memes about Formula 1?
+How much of an F1 car do you need to draw if you’re sitting inside it?
 
-A friend and I picked the one time of the year when there’s absolutely no racing. We call the account Ghostbrush.
+A friend and I have been experimenting with code-driven illustrations. We call the project [Ghostbrush](https://www.instagram.com/byghostbrush/). At the moment we’re using it to make Formula 1 memes.
 
-What do you post in the absence of a race? Well, for one, you can [replace the Red Bull pit crew](https://www.instagram.com/byghostbrush/reel/DhDf0HENoyj/). And then you can [see how they get on](https://www.instagram.com/byghostbrush/reel/DhE5H3ESEj5/).
+Back to the car. You need a steering wheel, the halo and a bit of the nose. The fun bit is that you can leave all 3 exactly where they are and move the racetrack instead.
 
-We’ve also managed to sneak in [a comic about coding with Claude](https://www.instagram.com/byghostbrush/p/DhBPXVykqNq/). I ask Claude to add a close button to my app. It adds 17.
+Our best performing meme so far (~2k views) is [a conversation between Max Verstappen and his race engineer, GP](https://www.instagram.com/byghostbrush/reel/Dgy24NeSCnq/).
 
-What does this have to do with F1? Absolutely nothing. As I said, it’s the off-season.
+“GP, this car’s falling apart, yaar!”
 
-We’re [@byghostbrush](https://www.instagram.com/byghostbrush/).
+I particularly like the mental image of Max Verstappen saying “yaar”.
