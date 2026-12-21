@@ -1,6 +1,8 @@
 # madebycdeo.github.io
 
-[Chinmay Deo’s blog](https://madebycdeo.github.io/) runs on Jekyll and GitHub Pages. The homepage opens with the latest post’s first paragraph, followed by earlier writing grouped by month. The archive rail holds the calendar, About and search. Shared links preserve the query (`q`), month (`month=YYYY-MM`) and page (`page`).
+[Chinmay Deo’s blog](https://madebycdeo.github.io/) runs on Jekyll and GitHub Pages under [@madebycdeo](https://github.com/madebycdeo). The homepage opens with the latest post’s first paragraph, followed by earlier writing grouped by month.
+
+On desktop, the calendar, introduction and search sit beside the writing. On phones, Search and About are in the header. The full calendar and introduction follow the post list. Every page follows the reader’s system appearance.
 
 ## Write a post
 
@@ -16,6 +18,12 @@ date: YYYY-MM-DD
 The filename determines the public URL, such as `/p/YYYY-MM-DD-title-slug.html`. The front matter date determines publication order. Keep filenames stable for published posts. Old `view.html?post=YYYY/slug.md` links still redirect to the corresponding HTML page.
 
 Interactive charts are retired. Existing chart data is displayed as fenced code.
+
+## Link to earlier writing
+
+Use a path starting at the site root so links work from any post and stay independent of the GitHub handle. For example, `[AI for building software](/p/2026-01-22-ai-for-building-distribution.html)` points to the published page even though the title differs from the filename.
+
+To share a filtered archive, copy the address after searching or choosing a month. The URL preserves the query (`q`), month (`month=YYYY-MM`) and page (`page`).
 
 ## Occasional ink sketches
 

@@ -4,7 +4,7 @@ This repository is a static GitHub Pages blog. Jekyll builds the site from Markd
 
 ## Repository Map
 
-- `index.html`: Homepage with the latest opening paragraph, monthly contents, pagination and an archive rail containing the calendar, About and search. State lives in the URL as `q` (search), `page` and `month=YYYY-MM`. Keep the `q` name stable — older shared links depend on it.
+- `index.html` keeps the latest opening paragraph and monthly contents together. At 900px and wider, the calendar, About and search sit in the side rail. Below 900px, Search and About move to the header and the expanded calendar and introduction follow pagination. Preserve `q`, `page`, `month=YYYY-MM` and the `#search` entry point.
 - `view.html`: Legacy redirect shim — forwards old `view.html?post=YYYY/slug.md` links to `/p/<slug>.html`.
 - `_site/p/`: Generated static post pages. Change their source Markdown or `_layouts/post.html`.
 - `about.html`: About page.
@@ -39,6 +39,12 @@ Notes:
 - A post's public URL is derived from its filename: `_posts/2026/2026-09-28-my-slug.md` → `/p/2026-09-28-my-slug.html`.
 - **The filename is the URL**, so the build requires slug-safe names (lowercase, hyphen-separated, no spaces). A stray ` copy` suffix once shipped a post at a URL containing a space; rename the file instead of working around it.
 - `title` may be quoted; YAML supports quoted titles containing `:` or `#`.
+
+## Links and identity
+
+- Chinmay’s GitHub handle is `madebycdeo`. Use `https://github.com/madebycdeo` for his profile and the site URL in `_config.yml` for absolute publishing URLs.
+- Link between posts with `/p/<dated-filename-stem>.html`. Verify the target in `posts.json` and the built site. Keep `view.html` working for incoming links and use direct paths in new writing.
+- Check the public destination before changing a GitHub repository link. If the project has no working public URL, keep its name as plain text and flag the missing link in the handoff.
 
 ## Local Commands
 

@@ -4,7 +4,7 @@ date: 2026-01-23
 
 ---
 
-P.S. I am sharing a rearticulation of point 6 from my first [AI for building software post](https://legodud3.github.io/view.html?post=2026%2F2026-01-22-ai-for-building-distribution.md). As I reread it, I realized I was not clear.
+P.S. I am sharing a rearticulation of point 6 from my first [AI for building software post](/p/2026-01-22-ai-for-building-distribution.html). As I reread it, I realized I was not clear.
 
 *Original*: 
 So who will be these external vendors who manufacture software? Many are throwing their hat in the ring: Cloud provider incumbents like Microsoft (GitHub Copilot), Google (Antigravity); Foundation model leaders (Anthropic with Claude Code, OpenAI with Codex); and newer dedicated vendors like Cursor. My sense is there will be enough space for everyone but differentiation will be hard to establish and being low cost will matter. Basic functionality and quality are, of course, assumed. You can get a standard white mug from $1–$1,000, and while one may be better than the other, they both work just fine as mugs.
