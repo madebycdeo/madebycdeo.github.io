@@ -21,7 +21,7 @@ layout: null
     <meta name="twitter:image" content="https://madebycdeo.github.io/og-image.png">
     <link rel="canonical" href="https://madebycdeo.github.io/">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Chinmay Deo","url":"https://madebycdeo.github.io/","description":"Personal blog of Chinmay Deo — short posts on learning, tech, and life.","author":{"@type":"Person","name":"Chinmay Deo","url":"https://madebycdeo.github.io/about.html"}}</script>
-    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}var l=t!=='dark';document.documentElement.classList.add(l?'light-mode':'dark-mode')})();</script>
+    {% include theme.html %}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate" type="application/atom+xml" title="Chinmay Deo — Writing" href="feed.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,7 +99,6 @@ layout: null
 
     <script src="/layout.js"></script>
     <script src="/monthly-heatmap.js"></script>
-    <script src="/theme-toggle.js"></script>
     <script>
         const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June',
             'July', 'August', 'September', 'October', 'November', 'December'];

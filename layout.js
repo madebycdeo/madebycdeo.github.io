@@ -7,8 +7,6 @@
 //
 // The active nav item comes from <body data-page="home|about">.
 // Paths are root-absolute so generated pages under /p/ resolve correctly.
-// Load this BEFORE monthly-heatmap.js and theme-toggle.js so the heatmap mount
-// point and #themeToggle exist when those scripts initialize.
 window.Layout = (function () {
     function el(tag, className, text) {
         const node = document.createElement(tag);
@@ -53,20 +51,6 @@ window.Layout = (function () {
 
         footer.appendChild(el('p', null,
             'All writing is personal. Views are my own and do not represent my employer, friends, or family.'));
-
-        const toggle = el('div', 'theme-toggle-container');
-        toggle.appendChild(el('span', 'theme-toggle-label', 'Dark'));
-        const switchLabel = el('label', 'theme-toggle-switch');
-        const input = document.createElement('input');
-        input.type = 'checkbox';
-        input.id = 'themeToggle';
-        input.setAttribute('role', 'switch');
-        input.setAttribute('aria-label', 'Toggle between dark and light theme');
-        switchLabel.appendChild(input);
-        switchLabel.appendChild(el('span', 'theme-toggle-slider'));
-        toggle.appendChild(switchLabel);
-        toggle.appendChild(el('span', 'theme-toggle-label', 'Light'));
-        footer.appendChild(toggle);
     }
 
     function mount() {

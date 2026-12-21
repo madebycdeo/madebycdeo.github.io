@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://madebycdeo.github.io/og-image.png">
     <link rel="canonical" href="https://madebycdeo.github.io/about.html">
-    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}var l=t!=='dark';document.documentElement.classList.add(l?'light-mode':'dark-mode')})();</script>
+    {% include theme.html %}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate" type="application/atom+xml" title="Chinmay Deo — Writing" href="feed.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +48,5 @@
 
     <script src="layout.js"></script>
     <script src="monthly-heatmap.js"></script>
-    <script src="theme-toggle.js"></script>
 </body>
 </html>

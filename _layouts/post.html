@@ -33,7 +33,7 @@
       "author": {"@type": "Person", "name": "Chinmay Deo", "url": {{ "/about.html" | absolute_url | jsonify }}},
       "publisher": {"@type": "Person", "name": "Chinmay Deo"}
     }</script>
-    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}var l=t!=='dark';document.documentElement.classList.add(l?'light-mode':'dark-mode')})();</script>
+    {% include theme.html %}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate" type="application/atom+xml" title="Chinmay Deo — Writing" href="/feed.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,7 +98,6 @@
 
     <script src="/layout.js"></script>
     <script src="/monthly-heatmap.js"></script>
-    <script src="/theme-toggle.js"></script>
 {% include share-copy.html %}
 </body>
 </html>

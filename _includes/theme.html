@@ -1,0 +1,12 @@
+<script>
+(function () {
+    const dark = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyTheme() {
+        const classes = document.documentElement.classList;
+        classes.toggle('dark-mode', dark.matches);
+        classes.toggle('light-mode', !dark.matches);
+    }
+    applyTheme();
+    dark.addEventListener('change', applyTheme);
+})();
+</script>
