@@ -130,14 +130,28 @@ time, .post-meta, .list-toolbar, .pagination, #surpriseBtn, #calendarToggle, .po
     flex-direction: column;
     gap: 6px;
 }
+.rail-about-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
 .rail-about {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
-    font-size: 15px;
-    color: var(--text-color);
+    align-self: flex-start;
+    min-height: 28px;
+    font: 500 12px/1 var(--font-body);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
 }
 .rail-about:hover { color: var(--link-color); }
+.rail-about-text {
+    margin: 0;
+    font: 400 14px/1.5 var(--font-body);
+    color: var(--text-muted);
+}
+.rail-meta #search { margin-top: 12px; }
 .footer-nav {
     display: flex;
     gap: 18px;
@@ -499,15 +513,12 @@ summary { padding: 10px 0; }
     #calendarToggle { display: inline-flex; align-items: center; }
     #calendar { padding: 8px 0 12px; border-bottom: 1px solid var(--border-color); }
     .rail-meta {
-        margin-top: 8px;
-        padding-top: 8px;
-        border-top: none;
-        flex-direction: row;
-        align-items: center;
-        gap: 18px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-color);
+        gap: 10px;
     }
-    .rail-about { flex: none; }
-    #search { flex: 1; min-width: 0; }
+    .rail-meta #search { margin-top: 2px; }
     .years { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 2px; }
     .years button { color: inherit; }
     .years [aria-pressed=true] { color: var(--text-color); text-decoration: underline; text-underline-offset: 5px; }
