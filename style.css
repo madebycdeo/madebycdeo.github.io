@@ -131,10 +131,25 @@ time, .post-meta, .list-toolbar, .pagination, #surpriseBtn, #calendarToggle, .po
     gap: 6px;
 }
 .rail-about-block {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    display: flow-root;
 }
+.portrait, .rail-about-block::before {
+    float: right;
+    background: url('/ink/chinmay.png') center / contain no-repeat;
+    width: clamp(108px, 29vw, 182px);
+    aspect-ratio: 1;
+    margin: 0 0 12px 18px;
+}
+:root.dark-mode .portrait, :root.dark-mode .rail-about-block::before {
+    background-color: #d7dff3;
+    border-radius: 49% 51% 47% 53% / 53% 49% 51% 47%;
+}
+.rail-about-block::before {
+    content: "";
+    width: 74px;
+    margin: 0 0 4px 10px;
+}
+[data-page="about"] .site-footer { clear: both; }
 .rail-about {
     display: inline-flex;
     align-items: center;
@@ -147,7 +162,7 @@ time, .post-meta, .list-toolbar, .pagination, #surpriseBtn, #calendarToggle, .po
 }
 .rail-about:hover { color: var(--link-color); }
 .rail-about-text {
-    margin: 0;
+    margin: 6px 0 0;
     font: 400 14px/1.5 var(--font-body);
     color: var(--text-muted);
 }

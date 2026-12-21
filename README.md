@@ -1,6 +1,6 @@
 # madebycdeo.github.io
 
-A Markdown blog built with Jekyll and hosted on GitHub Pages. The homepage supports search, pagination, and month filtering. Posts use a shared layout with reading time, sharing links, and related posts.
+[Chinmay Deo’s blog](https://madebycdeo.github.io/) runs on Jekyll and GitHub Pages. The homepage opens with the latest post’s first paragraph, followed by earlier writing grouped by month. The archive rail holds the calendar, About and search. Shared links preserve the query (`q`), month (`month=YYYY-MM`) and page (`page`).
 
 ## Write a post
 
@@ -17,6 +17,17 @@ The filename determines the public URL, such as `/p/YYYY-MM-DD-title-slug.html`.
 
 Interactive charts are retired. Existing chart data is displayed as fenced code.
 
+## Occasional ink sketches
+
+Most posts stand on their own. Sometimes a detail sticks with you. Samay wants to climb into the dishwasher. A six-week-old has already outgrown his clothes. Those are good reasons to pick up a pen.
+
+<img src="ink/2026-10-14-samays-dreams.svg" width="112" alt="An open dishwasher with the rack pulled out">
+<img src="ink/2026-01-27-growing-pains.svg" width="100" alt="A tiny onesie on a clothesline">
+
+A drawing is optional. Save a transparent SVG in `ink/` with the same dated filename as the Markdown post. For example, `_posts/2026/2026-07-03-thai-food-beverages.md` pairs with [a bowl of noodles](ink/2026-07-03-thai-food-beverages.svg) at `ink/2026-07-03-thai-food-beverages.svg`.
+
+Jekyll finds the file during the build and includes its path in `posts.json`. The same drawing appears beside the title in the archive and on the post, and in the homepage opening when featured. CSS supplies the ink colour in both themes. No extra front matter or illustration tools are required. See [AGENTS.md](AGENTS.md#decide-on-a-sketch-for-every-new-post) for the drawing and review process.
+
 ## Preview and check
 
 With Ruby 4.0 and Bundler installed, run:
@@ -32,4 +43,4 @@ Open http://localhost:4000. Jekyll writes the site to `_site/`, including the po
 
 ## Deploy
 
-Before merging the Jekyll migration to `main`, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The Pages workflow builds and verifies pull requests and pushes to `jekyll`. Successful builds on `main` deploy the `_site/` artifact.
+[The Pages workflow](.github/workflows/pages.yml) builds and verifies pull requests and pushes to `main` and `jekyll`. Only a successful push build on `main` deploys the generated site. Commit the source Markdown and any matching SVG together. Leave `_site/` out of Git.

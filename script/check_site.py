@@ -44,7 +44,8 @@ for post in posts:
     else:
         assert "sketch" not in post
 
-for drawing in ("desk", "lost", "search"):
+assert (site / "ink/chinmay.png").is_file()
+for drawing in ("lost", "search"):
     ET.parse(site / "ink" / f"{drawing}.svg")
 
 for filename in ("index.html", "view.html", "404.html", "layout.js", "style.css", "monthly-heatmap.js", "favicon.svg"):
