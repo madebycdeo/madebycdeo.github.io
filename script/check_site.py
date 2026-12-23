@@ -74,4 +74,7 @@ for drawing in ("lost", "search"):
 for filename in ("index.html", "view.html", "404.html", "layout.js", "style.css", "monthly-heatmap.js", "favicon.svg", "binder-clip.png", "favicon.ico"):
     assert (site / filename).is_file(), filename
 
+# Safari may revisit the original favicon URL after the icon links change.
+assert (site / "legohat_logo.png").read_bytes() == (site / "binder-clip.png").read_bytes()
+
 print(f"Verified {len(posts)} post pages, archive metadata, feed, and sitemap.")
