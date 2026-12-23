@@ -22,8 +22,10 @@ Jekyll::Hooks.register :site, :post_read do |site|
       raise Jekyll::Errors::FatalException, "Post requires an explicit title and YYYY-MM-DD date: #{filename}"
     end
 
-    words = post.content.split.size
-    excerpt = post.content.gsub(/!\[.*?\]\(.*?\)/, "")
+    # Keep dated margin notes out of the original excerpt and reading time.
+    prose = post.content.gsub(%r{<div class="annotated" markdown="1">(.*?)<aside class="margin-note".*?</aside>\s*</div>}m, '\1')
+    words = prose.split.size
+    excerpt = prose.gsub(/!\[.*?\]\(.*?\)/, "")
                   .gsub(/\[([^\]]+)\]\(.*?\)/, '\1')
                   .gsub(/`[^`]*`/, "").gsub(/\#{1,6}\s*/, "")
                   .gsub(/[*_]{1,3}([^*_]+)[*_]{1,3}/, '\1')

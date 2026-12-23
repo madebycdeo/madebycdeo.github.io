@@ -19,6 +19,26 @@ The filename determines the public URL, such as `/p/YYYY-MM-DD-title-slug.html`.
 
 Interactive charts are retired. Existing chart data is displayed as fenced code.
 
+## Marginalia
+
+Wrap a paragraph in an annotated block and add a dated note after it. Keep the blank lines around the paragraph. Notes sit in the right margin on wide screens and follow the paragraph inline on smaller ones. The archive excerpt and reading time use the original prose.
+
+```md
+<div class="annotated" markdown="1">
+
+The original paragraph goes here.
+
+<aside class="margin-note" markdown="span">
+<time datetime="2026-12-21">Dec 21, 2026</time>
+Turns out you can take the moat with you. [Beep](/p/2026-12-21-beep.html).
+</aside>
+</div>
+```
+
+## Side projects
+
+Edit [the project list](_data/projects.yml) to update both the homepage shelf and the full Side projects page. Each project links to its story and uses that post’s ink sketch. Use `short` for a one-word caption when the full name is longer. Projects fill each shelf from left to right in groups of four. The homepage shows the first eight. The full page shows all shelves, paired on wide screens.
+
 ## Link to earlier writing
 
 Use a path starting at the site root so links work from any post and stay independent of the GitHub handle. For example, `[AI for building software](/p/2026-01-22-ai-for-building-distribution.html)` points to the published page even though the title differs from the filename.

@@ -1,28 +1,5 @@
 ---
 layout: null
-projects:
-  - name: LEGO Memory Garden
-    url: /p/2026-12-21-a-lego-memory-garden.html
-    description: Every birthday, we’ll build a miniature of something my son loved that year. We started with a red bowling ball.
-    action: Read the story
-    extra: /projects/red-ball.html
-    label: Building instructions
-  - name: Beep
-    url: /p/2026-12-21-beep.html
-    description: I switched AI assistants. How much of what the old one knew about me could I take along?
-    action: How Beep works
-  - name: Ecovacs × Instinct
-    url: /p/2026-11-16-ecovacs-instinct.html
-    description: I spent $1 and 3 hours so I could text my vacuum cleaner. My kitchen has never been cleaner.
-    action: How I built it
-    extra: mailto:chinmay27.deo@gmail.com?subject=Ecovacs%20and%20Instinct
-    label: Email me for the repo
-  - name: Ghostbrush
-    url: /p/2026-12-21-ghostbrush.html
-    description: A friend and I draw with code. At the moment we’re making Formula 1 memes.
-    action: Max and GP on the radio
-    extra: https://www.instagram.com/byghostbrush/
-    label: "@byghostbrush"
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -30,9 +7,9 @@ projects:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Side projects - Chinmay Deo</title>
-    <meta name="description" content="LEGO Memory Garden, Beep, Ecovacs × Instinct and Ghostbrush.">
+    <meta name="description" content="{{ site.data.projects | map: "name" | join: ", " | escape }}">
     <meta property="og:title" content="Side projects - Chinmay Deo">
-    <meta property="og:description" content="LEGO Memory Garden, Beep, Ecovacs × Instinct and Ghostbrush.">
+    <meta property="og:description" content="{{ site.data.projects | map: "name" | join: ", " | escape }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://madebycdeo.github.io/side-projects.html">
     <meta property="og:image" content="https://madebycdeo.github.io/og-image.png">
@@ -43,7 +20,7 @@ projects:
     <meta name="twitter:image" content="https://madebycdeo.github.io/og-image.png">
     <link rel="canonical" href="https://madebycdeo.github.io/side-projects.html">
     {% include theme.html %}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    {% include icons.html %}
     <link rel="alternate" type="application/atom+xml" title="Chinmay Deo — Writing" href="/feed.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,18 +35,7 @@ projects:
             <h1>Side projects</h1>
             <p>Things I’ve made for fun, out of curiosity or because something annoyed me enough.</p>
 
-            {% for project in page.projects %}
-            {% assign story = site.data.post_index | where: "url", project.url | first %}
-            <section class="project">
-                {% if story.sketch %}<span class="sketch" aria-hidden="true" style="--drawing:url('{{ story.sketch }}')"></span>{% endif %}
-                <h2><a href="{{ story.url }}">{{ project.name | escape }}</a></h2>
-                <p>{{ project.description | escape }}</p>
-                <div class="project-links">
-                    <a href="{{ story.url }}">{{ project.action }} →</a>
-                    {% if project.extra %}<a href="{{ project.extra }}">{{ project.label }}</a>{% endif %}
-                </div>
-            </section>
-            {% endfor %}
+            {% include shelves.html projects=site.data.projects %}
 
             <footer class="site-footer" data-layout-footer></footer>
         </main>

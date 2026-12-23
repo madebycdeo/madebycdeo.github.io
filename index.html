@@ -22,7 +22,7 @@ layout: null
     <link rel="canonical" href="https://madebycdeo.github.io/">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Chinmay Deo","url":"https://madebycdeo.github.io/","description":"Personal blog of Chinmay Deo — short posts on learning, tech, and life.","author":{"@type":"Person","name":"Chinmay Deo","url":"https://madebycdeo.github.io/about.html"}}</script>
     {% include theme.html %}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=binder-clip">
+    {% include icons.html %}
     <link rel="alternate" type="application/atom+xml" title="Chinmay Deo — Writing" href="feed.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,6 +52,11 @@ layout: null
             </article>
             {% endif %}
             <aside class="calendar-rail" aria-label="Archive calendar and navigation">
+                <nav class="project-shelf" aria-labelledby="shelfTitle">
+                    <h2 id="shelfTitle"><a href="/side-projects.html">Side projects <span aria-hidden="true">→</span></a></h2>
+                    {% assign featured = site.data.projects | slice: 0, 8 %}
+                    {% include shelves.html projects=featured %}
+                </nav>
                 <div class="calendar-rail-head">
                     <h2 class="rail-heading">Archive</h2>
                     <h2 class="mobile-calendar-heading">Writing calendar</h2>
@@ -62,7 +67,6 @@ layout: null
                         <a class="rail-about" href="/about.html">About</a>
                         <p class="rail-about-text">Hello! I'm Chinmay.</p>
                         <p class="rail-about-text">I try to learn and make new mental connections everyday. On this personal blog I write, in brief, about them.</p>
-                        <a class="rail-about rail-projects" href="/side-projects.html">Side projects</a>
                     </div>
                     <div id="search">
                         <div class="search-container">
