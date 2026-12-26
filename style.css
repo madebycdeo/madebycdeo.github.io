@@ -1,3 +1,15 @@
+@font-face {
+    font-family: "Samay Sans";
+    src: url("/fonts/SamaySans-Regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Samay Sans Mixed";
+    src: url("/fonts/SamaySansMixed-Regular.ttf") format("truetype");
+    font-display: swap;
+}
+
 /* Paper and ink. The head selects one theme before first paint. */
 :root {
     color-scheme: dark;
@@ -11,6 +23,8 @@
     --code-bg: #292e2b;
     --font-handwriting: Fraunces, Georgia, serif;
     --font-body: Roboto, Arial, sans-serif;
+    --font-samay-caps: "Samay Sans", var(--font-body);
+    --font-samay: "Samay Sans Mixed", var(--font-body);
     --content-width: 68ch;
     --page-width: 620px;
     --radius-sm: 5px;
@@ -57,7 +71,7 @@ h1 a, .rail-brand, [data-layout-rail] nav a, .post-list a { color: inherit; }
     gap: 12px;
 }
 [data-layout-rail] { margin-bottom: 40px; color: var(--text-muted); font-size: 15px; }
-.rail-brand { font: 600 22px var(--font-handwriting); color: var(--text-color); letter-spacing: -.04em; gap: 8px; }
+.rail-brand { font: 400 22px var(--font-samay-caps); color: var(--text-color); gap: 8px; }
 .rail-brand svg { width: 29px; height: 37px; transform: rotate(-15deg); color: var(--link-color); }
 nav a { display: inline-block; padding: 10px 0; }
 nav a + a { margin-left: 20px; }
@@ -79,10 +93,15 @@ time, .post-meta, .list-toolbar, .pagination, #surpriseBtn, .post-end, details, 
     gap: 10px;
     flex-wrap: wrap;
 }
+.latest-label, .rail-heading, .rail-about, .continue, .pagination .nav-btn, #surpriseBtn, .post-nav-dir {
+    font: 400 18px/1.2 var(--font-samay-caps);
+    letter-spacing: normal;
+}
+#shelfTitle, #archiveHeading, .post-list h2, .mobile-calendar-heading {
+    font-family: var(--font-samay-caps);
+    letter-spacing: normal;
+}
 .latest-label {
-    font: 500 12px/1 var(--font-body);
-    letter-spacing: .07em;
-    text-transform: uppercase;
     color: var(--link-color);
 }
 #latestPost p { margin: 0 0 8px; }
@@ -116,9 +135,6 @@ time, .post-meta, .list-toolbar, .pagination, #surpriseBtn, .post-end, details, 
     margin-bottom: 12px;
 }
 .rail-heading {
-    font: 500 12px/1 var(--font-body);
-    letter-spacing: .07em;
-    text-transform: uppercase;
     color: var(--text-muted);
 }
 .mobile-nav, .mobile-calendar-heading { display: none; }
@@ -155,9 +171,6 @@ time, .post-meta, .list-toolbar, .pagination, #surpriseBtn, .post-end, details, 
     align-items: center;
     align-self: flex-start;
     min-height: 28px;
-    font: 500 12px/1 var(--font-body);
-    letter-spacing: .07em;
-    text-transform: uppercase;
     color: var(--text-muted);
 }
 .rail-about:hover { color: var(--link-color); }
@@ -398,7 +411,12 @@ a.heatmap-cell:hover::before, .heatmap-cell[aria-current]::before { outline: 1px
 }
 
 
-.post-reader-title { margin: 8px 0 26px; font-size: clamp(31px,6vw,45px); }
+.post-reader-title {
+    margin: 8px 0 26px;
+    font: 400 clamp(23px, 5vw, 34px)/1.2 var(--font-samay);
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+}
 .post-meta { margin-bottom: 9px; }
 .post-end { font-size: 15px; }
 .post-end, .site-footer { border-top: 1px solid var(--border-color); padding-top: 14px; margin-top: 32px; }
