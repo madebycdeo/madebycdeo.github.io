@@ -71,4 +71,4 @@ Open http://localhost:4000. Jekyll writes the site to `_site/`, including the po
 
 ## Deploy
 
-[The Pages workflow](.github/workflows/pages.yml) builds and verifies pull requests and pushes to `main` and `jekyll`. Only a successful push build on `main` deploys the generated site. Commit the source Markdown and any matching SVG together. Leave `_site/` out of Git.
+[The Pages workflow](.github/workflows/pages.yml) builds and verifies pull requests and pushes to `main`. Only a successful push build on `main` deploys the generated site. Commit the source Markdown and any matching SVG together. Leave `_site/` out of Git.
