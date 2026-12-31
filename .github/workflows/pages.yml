@@ -3,7 +3,7 @@ name: Build and deploy Pages
 on:
   pull_request:
   push:
-    branches: [main, jekyll]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
